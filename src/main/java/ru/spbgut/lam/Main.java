@@ -4,10 +4,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import ru.spbgut.lam.crypto.CredentialStore;
 import ru.spbgut.lam.io.RecipientReader;
-import ru.spbgut.lam.mail.MailConfig;
-import ru.spbgut.lam.mail.MailSender;
 import ru.spbgut.lam.mail.MailingService;
-import ru.spbgut.lam.mail.MessageTemplate;
 import ru.spbgut.lam.model.Credentials;
 import ru.spbgut.lam.model.ReadResult;
 import ru.spbgut.lam.model.SendResult;
@@ -37,10 +34,7 @@ import java.util.Scanner;
 public class Main {
     private static final String RECIPIENTS_FILE = "data/recipients.csv";
     private static final String MESSAGE_FILE = "data/message.txt";
-    private static final String SUBJECT = "Плановые технические работы";
-    private static final String SMTP_HOST = "smtp.yandex.com";
-    private static final int PORT = 465;
-    private static final String CREDENTIALS_FILE = "config/credentials.enc";
+    public static final String CREDENTIALS_FILE = "config/credentials.enc";
     private static final String INIT_ARGUMENT = "--init";
     private static final int MIN_MASTER_PASSWORD_LENGTH = 8;
     private static final Logger LOGGER = LogManager.getLogger(Main.class);
@@ -117,10 +111,7 @@ public class Main {
      * @throws IOException если не удалось прочитать файл с текстом письма
      */
     private static MailingService createMailingService(Credentials credentials) throws IOException {
-        MailConfig mailConfig = new MailConfig(SMTP_HOST, PORT, credentials.username(), credentials.password());
-        MailSender mailSender = new MailSender(mailConfig);
-        MessageTemplate messageTemplate = MessageTemplate.fromFile(Path.of(MESSAGE_FILE));
-        return new MailingService(mailSender, messageTemplate, SUBJECT);
+        return MailingService.create(credentials, Path.of(MESSAGE_FILE));
     }
 
     /**

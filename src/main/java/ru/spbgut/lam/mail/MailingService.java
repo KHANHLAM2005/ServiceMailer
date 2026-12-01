@@ -3,11 +3,15 @@ package ru.spbgut.lam.mail;
 import jakarta.mail.MessagingException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import ru.spbgut.lam.model.Credentials;
 import ru.spbgut.lam.model.Recipient;
 import ru.spbgut.lam.model.SendResult;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 /**
  * Выполняет рассылку писем списку получателей.
@@ -24,6 +28,9 @@ public class MailingService {
     private final String subject;
     private static final long DELAY_BETWEEN_MAIL_MS = 2000;
     private static final Logger LOGGER = LogManager.getLogger(MailingService.class);
+    private static final String SMTP_HOST = "smtp.yandex.com";
+    private static final int SMTP_PORT = 465;
+    private static final String SUBJECT = "Плановые технические работы";
 
     /**
      * Создаёт сервис рассылки.
@@ -39,31 +46,69 @@ public class MailingService {
     }
 
     /**
+     * Создаёт сервис рассылки через почтовый сервер Яндекса.
+     *
+     * @param credentials учётные данные почтового ящика
+     * @param messageFile файл с текстом письма
+     * @return сервис рассылки
+     * @throws IOException если файл с текстом письма не удалось прочитать
+     */
+    public static MailingService create(Credentials credentials, Path messageFile) throws IOException {
+        MailConfig mailConfig = new MailConfig(SMTP_HOST, SMTP_PORT, credentials.username(), credentials.password());
+        MessageTemplate messageTemplate = MessageTemplate.fromFile(messageFile);
+        return new MailingService(new MailSender(mailConfig), messageTemplate, SUBJECT);
+    }
+
+    /**
      * Отправляет письмо каждому получателю из списка.
      *
      * @param recipients список получателей
      * @return результаты отправки для каждого получателя
      */
     public List<SendResult> sendAll(List<Recipient> recipients) {
+        return sendAll(recipients, result -> {
+        });
+    }
+
+    /**
+     * Отправляет письмо каждому получателю и сообщает о результате сразу после каждой отправки.
+     *
+     * @param recipients список получателей
+     * @param listener   получатель результата каждой отправки
+     * @return результаты отправки для каждого получателя
+     */
+    public List<SendResult> sendAll(List<Recipient> recipients, Consumer<SendResult> listener) {
         LOGGER.info("Начало рассылки: {} получателей", recipients.size());
         List<SendResult> results = new ArrayList<>();
         for (int i = 0; i < recipients.size(); i++) {
-            Recipient recipient = recipients.get(i);
-            String text = messageTemplate.buildFor(recipient);
-            try {
-                LOGGER.debug("Отправка письма: {}", recipient.email());
-                mailSender.send(recipient.email(), subject, text);
-                results.add(new SendResult(recipient, true, null));
-                LOGGER.info("Письмо отправлено: {}", recipient.email());
-            } catch (MessagingException e) {
-                results.add(new SendResult(recipient, false, e.getMessage()));
-                LOGGER.error("Ошибка отправки {}: {}", recipient.email(), e.getMessage());
-            }
+            SendResult result = sendOne(recipients.get(i));
+            results.add(result);
+            listener.accept(result);
             if (i < recipients.size() - 1) {
                 pause();
             }
         }
         return results;
+    }
+
+
+    /**
+     * Отправляет письмо одному получателю.
+     *
+     * @param recipient получатель
+     * @return результат отправки
+     */
+    private SendResult sendOne(Recipient recipient) {
+        String text = messageTemplate.buildFor(recipient);
+        try {
+            LOGGER.debug("Отправка письма: {}", recipient.email());
+            mailSender.send(recipient.email(), subject, text);
+            LOGGER.info("Письмо отправлено: {}", recipient.email());
+            return new SendResult(recipient, true, null);
+        } catch (MessagingException e) {
+            LOGGER.error("Ошибка отправки {}: {}", recipient.email(), e.getMessage());
+            return new SendResult(recipient, false, e.getMessage());
+        }
     }
 
     /**
