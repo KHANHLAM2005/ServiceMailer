@@ -1,9 +1,11 @@
 package ru.spbgut.lam.gui;
 
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.concurrent.Task;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -13,12 +15,20 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import ru.spbgut.lam.Main;
+import ru.spbgut.lam.crypto.CredentialStore;
 import ru.spbgut.lam.io.RecipientReader;
+import ru.spbgut.lam.mail.MailingService;
+import ru.spbgut.lam.model.Credentials;
 import ru.spbgut.lam.model.ReadResult;
+import ru.spbgut.lam.model.Recipient;
+import ru.spbgut.lam.model.SendResult;
 
+import javax.crypto.AEADBadTagException;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.security.GeneralSecurityException;
 import java.util.List;
 
 /**
@@ -36,6 +46,9 @@ public class MailerApp extends Application {
     private final Label statusLabel = new Label("Выберите файлы и введите мастер-пароль");
     private Stage stage;
     private final ObservableList<RecipientRow> rows = FXCollections.observableArrayList();
+    private final Button loadButton = new Button("Загрузить получателей");
+    private final Button sendButton = new Button("Отправить");
+    private final ProgressBar progressBar = new ProgressBar(0);
 
     /**
      * Создаёт и показывает главное окно приложения.
@@ -47,15 +60,13 @@ public class MailerApp extends Application {
         this.stage = stage;
         Label title = new Label("Информационная рассылка сервисных писем");
         title.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
-        Button loadButton = new Button("Загрузить получателей");
         loadButton.setOnAction(event -> onLoad());
-
-        Button sendButton = new Button("Отправить");
         sendButton.setOnAction(event -> onSend());
         HBox buttons = new HBox(10, loadButton, sendButton);
 
         TableView<RecipientRow> table = createTable();
-        VBox root = new VBox(15, title, createForm(), buttons, table, statusLabel);
+        progressBar.setMaxWidth(Double.MAX_VALUE);
+        VBox root = new VBox(15, title, createForm(), buttons, table, progressBar, statusLabel);
         VBox.setVgrow(table, Priority.ALWAYS);
         root.setPadding(new Insets(20));
 
@@ -145,14 +156,140 @@ public class MailerApp extends Application {
     }
 
     /**
-     * Обрабатывает нажатие кнопки «Отправить».
+     * Обрабатывает нажатие кнопки «Отправить»: проверяет данные и запускает рассылку.
      */
     private void onSend() {
-        if (masterPasswordField.getText().isEmpty()) {
-            statusLabel.setText("Введите мастер-пароль");
+        if (rows.isEmpty()) {
+            statusLabel.setText("Сначала загрузите получателей");
             return;
         }
-        statusLabel.setText("Данные введены. Отправка будет добавлена на следующем шаге");
+        Credentials credentials = loadCredentials();
+        if (credentials == null) {
+            return;
+        }
+        try {
+            MailingService service = MailingService.create(credentials, Path.of(messageField.getText()));
+            startMailing(service);
+        } catch (IOException e) {
+            statusLabel.setText("Ошибка чтения файла письма: " + e.getMessage());
+        }
+
     }
+
+    /**
+     * Расшифровывает учётные данные мастер-паролем из поля ввода.
+     * После попытки поле мастер-пароля очищается.
+     *
+     * @return учётные данные или {@code null}, если их не удалось получить
+     */
+    private Credentials loadCredentials() {
+        if (masterPasswordField.getText().isEmpty()) {
+            statusLabel.setText("Введите мастер-пароль");
+            return null;
+        }
+        CredentialStore store = new CredentialStore(Path.of(Main.CREDENTIALS_FILE));
+        if (!store.exists()) {
+            statusLabel.setText("Файл " + Main.CREDENTIALS_FILE + " не найден. Выполните настройку с параметром --init");
+            return null;
+        }
+        try {
+            return store.load(masterPasswordField.getText());
+        } catch (AEADBadTagException e) {
+            statusLabel.setText("Неверный мастер-пароль");
+        } catch (IOException | GeneralSecurityException e) {
+            statusLabel.setText("Ошибка чтения учётных данных: " + e.getMessage());
+        } finally {
+            masterPasswordField.clear();
+        }
+        return null;
+    }
+
+    /**
+     * Запускает рассылку в фоновом потоке, чтобы окно не зависало.
+     *
+     * @param service сервис рассылки
+     */
+    private void startMailing(MailingService service) {
+        List<RecipientRow> rowsToSend = List.copyOf(rows);
+        rowsToSend.forEach(row -> row.statusProperty().set("Ожидает отправки"));
+        Task<List<SendResult>> task = createMailingTask(service, rowsToSend);
+        progressBar.progressProperty().bind(task.progressProperty());
+        task.setOnSucceeded(event -> onMailingFinished(task.getValue()));
+        task.setOnFailed(event -> onMailingFailed(task.getException()));
+        setControlsDisabled(true);
+        statusLabel.setText("Идёт рассылка…");
+        Thread thread = new Thread(task, "mailing");
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    /**
+     * Создаёт фоновую задачу рассылки, которая обновляет статус строк и прогресс.
+     *
+     * @param service    сервис рассылки
+     * @param rowsToSend строки таблицы с получателями
+     * @return задача рассылки
+     */
+    private Task<List<SendResult>> createMailingTask(MailingService service, List<RecipientRow> rowsToSend) {
+        List<Recipient> recipients = rowsToSend.stream().map(RecipientRow::getRecipient).toList();
+        return new Task<>() {
+            private int processed;
+
+            @Override
+            protected List<SendResult> call() {
+                return service.sendAll(recipients, result -> {
+                    RecipientRow row = rowsToSend.get(processed);
+                    processed++;
+                    updateProgress(processed, recipients.size());
+                    Platform.runLater(() -> row.statusProperty().set(formatStatus(result)));
+                });
+            }
+        };
+    }
+
+    /**
+     * Формирует текст статуса для результата отправки.
+     *
+     * @param result результат отправки
+     * @return текст статуса
+     */
+    private String formatStatus(SendResult result) {
+        if (result.sent()) {
+            return "Отправлено";
+        }
+        return "Ошибка: " + result.errorSent();
+    }
+
+    /**
+     * Показывает итог рассылки и разблокирует элементы управления.
+     *
+     * @param results результаты отправки
+     */
+    private void onMailingFinished(List<SendResult> results) {
+        long sentCount = results.stream().filter(SendResult::sent).count();
+        statusLabel.setText("Отправлено " + sentCount + " из " + results.size());
+        setControlsDisabled(false);
+    }
+
+    /**
+     * Сообщает о непредвиденной ошибке рассылки и разблокирует элементы управления.
+     *
+     * @param error возникшая ошибка
+     */
+    private void onMailingFailed(Throwable error) {
+        statusLabel.setText("Непредвиденная ошибка: " + error.getMessage());
+        setControlsDisabled(false);
+    }
+
+    /**
+     * Блокирует или разблокирует кнопки на время рассылки.
+     *
+     * @param disabled {@code true}, чтобы заблокировать кнопки
+     */
+    private void setControlsDisabled(boolean disabled) {
+        loadButton.setDisable(disabled);
+        sendButton.setDisable(disabled);
+    }
+
 
 }
