@@ -1,0 +1,59 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'ru.spbgut.lam'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    //Angus mail
+    implementation('org.eclipse.angus:angus-mail:2.0.5')
+    //Log4j 2
+    implementation('org.apache.logging.log4j:log4j-api:2.26.1')
+    implementation('org.apache.logging.log4j:log4j-core:2.26.1')
+    testImplementation platform('org.junit:junit-bom:6.0.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+application {
+    mainClass = 'ru.spbgut.lam.Main'
+}
+tasks.named('run') {
+    standardInput = System.in
+    workingDir = rootDir
+}
+javadoc {
+    options.encoding = 'UTF-8'
+    options.docEncoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+    options.locale = 'ru'
+    options.memberLevel = JavadocMemberLevel.PRIVATE
+}
+tasks.named('compileJava') {
+    options.release = 17
+}
+
+jar {
+    manifest {
+        attributes(
+                'Main-Class': 'ru.spbgut.lam.Main',
+                'Multi-Release': 'true'
+        )
+    }
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'module-info.class', 'META-INF/versions/*/module-info.class'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    archiveFileName = 'ServiceMailer.jar'
+}

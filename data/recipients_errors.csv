@@ -1,0 +1,12 @@
+email;name
+server.sut+ok1@yandex.com;Ольга
+ivanov.mail.ru;Иван
+petrov@;Пётр
+@yandex.ru;Безымянный
+server.sut+noname@yandex.com;
+
+server.sut+ok2@yandex.com;Сергей
+server.sut+ok2@yandex.com;Сергей
+server.sut+bad space@yandex.com;Олег
+только_текст_без_разделителя
+server.sut+ok3@yandex.com;   Наталья   
