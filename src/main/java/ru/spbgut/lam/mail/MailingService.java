@@ -28,7 +28,7 @@ public class MailingService {
     private final String subject;
     private static final long DELAY_BETWEEN_MAIL_MS = 2000;
     private static final Logger LOGGER = LogManager.getLogger(MailingService.class);
-    private static final String SMTP_HOST = "smtp.yandex.com";
+    private static final String SMTP_HOST = "smtp.gmail.com";
     private static final int SMTP_PORT = 465;
     private static final String SUBJECT = "Плановые технические работы";
 
@@ -46,7 +46,7 @@ public class MailingService {
     }
 
     /**
-     * Создаёт сервис рассылки через почтовый сервер Яндекса.
+     * Создаёт сервис рассылки через почтовый сервер Gmail.
      *
      * @param credentials учётные данные почтового ящика
      * @param messageFile файл с текстом письма
