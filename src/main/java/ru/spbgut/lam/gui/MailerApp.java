@@ -111,6 +111,8 @@ public class MailerApp extends Application {
         table.getColumns().addAll(List.of(emailColumn, nameColumn, statusColumn));
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         table.setPlaceholder(new Label("Нажмите «Загрузить получателей»"));
+
+        table.setPrefHeight(200);
         return table;
     }
 
