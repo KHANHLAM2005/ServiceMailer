@@ -36,16 +36,17 @@ Java 17 или новее.
 java -jar build/libs/ServiceMailer.jar --init
 ```
 
-2. Рассылка:
+2. Рассылка в консоли:
 
 ```
 java -jar build/libs/ServiceMailer.jar
 ```
 
-Файл `config/credentials.enc` с зашифрованными учётными данными
-не хранится в репозитории и создаётся командой `--init`.
-Запуск графического интерфейса:
+3. Графический интерфейс:
 
-```bash
+```
 java -jar build/libs/ServiceMailer.jar --gui
 ```
+
+Файл `config/credentials.enc` с зашифрованными учётными данными
+не хранится в репозитории и создаётся командой `--init`.

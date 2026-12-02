@@ -8,7 +8,6 @@ import javafx.application.Application;
  * Отдельный класс нужен, чтобы приложение JavaFX запускалось
  * из jar-файла без ошибки «JavaFX runtime components are missing».
  */
-
 public final class GuiLauncher {
 
     /**
@@ -25,5 +24,4 @@ public final class GuiLauncher {
     public static void main(String[] args) {
         Application.launch(MailerApp.class, args);
     }
-
 }
