@@ -10,16 +10,21 @@ repositories {
     mavenCentral()
 }
 def javafxVersion = '21.0.8'
-def javafxPlatform = 'mac-aarch64'
+def javafxPlatforms = ['mac-aarch64', 'win', 'linux']
+def javafxModules = ['base', 'graphics', 'controls']
 dependencies {
     //Angus mail
     implementation('org.eclipse.angus:angus-mail:2.0.5')
     //Log4j 2
     implementation('org.apache.logging.log4j:log4j-api:2.26.1')
     implementation('org.apache.logging.log4j:log4j-core:2.26.1')
-    implementation "org.openjfx:javafx-base:${javafxVersion}:${javafxPlatform}"
-    implementation "org.openjfx:javafx-graphics:${javafxVersion}:${javafxPlatform}"
-    implementation "org.openjfx:javafx-controls:${javafxVersion}:${javafxPlatform}"
+    // JavaFX для macOS (Apple Silicon), Windows и Linux
+    javafxPlatforms.each { platform ->
+        javafxModules.each { module ->
+            implementation "org.openjfx:javafx-${module}:${javafxVersion}:${platform}"
+        }
+    }
+
     testImplementation platform('org.junit:junit-bom:6.0.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -46,12 +51,16 @@ javadoc {
 tasks.named('compileJava') {
     options.release = 17
 }
+tasks.withType(JavaExec).configureEach {
+    jvmArgs '--enable-native-access=ALL-UNNAMED'
+}
 
 jar {
     manifest {
         attributes(
                 'Main-Class': 'ru.spbgut.lam.Main',
-                'Multi-Release': 'true'
+                'Multi-Release': 'true',
+                'Enable-Native-Access': 'ALL-UNNAMED'
         )
     }
     from {
