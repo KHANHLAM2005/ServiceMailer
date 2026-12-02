@@ -3,6 +3,7 @@ package ru.spbgut.lam;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import ru.spbgut.lam.crypto.CredentialStore;
+import ru.spbgut.lam.io.FileErrors;
 import ru.spbgut.lam.io.RecipientReader;
 import ru.spbgut.lam.mail.MailingService;
 import ru.spbgut.lam.model.Credentials;
@@ -12,8 +13,6 @@ import ru.spbgut.lam.validation.EmailValidator;
 
 import javax.crypto.AEADBadTagException;
 import java.io.IOException;
-import java.nio.charset.CharacterCodingException;
-import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.security.GeneralSecurityException;
 import java.util.List;
@@ -82,7 +81,7 @@ public class Main {
             List<SendResult> sendResults = mailingService.sendAll(readResult.recipients());
             printSendResults(sendResults);
         } catch (IOException | IllegalArgumentException e) {
-            String message = describeFileError(e);
+            String message = FileErrors.describe(e);
             System.out.println("Ошибка чтения файла: " + message);
             LOGGER.error("Ошибка чтения файла: {}", message);
         }
@@ -249,19 +248,4 @@ public class Main {
         return null;
     }
 
-    /**
-     * Формирует понятное пользователю описание ошибки чтения файла.
-     *
-     * @param e исключение, возникшее при чтении файла
-     * @return текст ошибки для вывода пользователю
-     */
-    private static String describeFileError(Exception e) {
-        if (e instanceof NoSuchFileException) {
-            return "файл не найден: " + e.getMessage();
-        }
-        if (e instanceof CharacterCodingException) {
-            return "файл должен быть сохранён в кодировке UTF-8";
-        }
-        return e.getMessage();
-    }
 }

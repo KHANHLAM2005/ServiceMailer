@@ -18,6 +18,7 @@ import javafx.stage.Stage;
 import ru.spbgut.lam.Main;
 import ru.spbgut.lam.crypto.CredentialStore;
 import ru.spbgut.lam.io.RecipientReader;
+import ru.spbgut.lam.io.FileErrors;
 import ru.spbgut.lam.mail.MailingService;
 import ru.spbgut.lam.model.Credentials;
 import ru.spbgut.lam.model.ReadResult;
@@ -126,7 +127,7 @@ public class MailerApp extends Application {
             statusLabel.setText("Корректных получателей: " + result.recipients().size() + ", ошибок: " + result.errors().size());
         } catch (IOException e) {
             rows.clear();
-            statusLabel.setText("Ошибка чтения файла: " + e.getMessage());
+            statusLabel.setText("Ошибка чтения файла: " + FileErrors.describe(e));
         }
     }
 
@@ -172,8 +173,8 @@ public class MailerApp extends Application {
         try {
             MailingService service = MailingService.create(credentials, Path.of(messageField.getText()));
             startMailing(service);
-        } catch (IOException e) {
-            statusLabel.setText("Ошибка чтения файла письма: " + e.getMessage());
+        } catch (IOException | IllegalArgumentException e) {
+            statusLabel.setText("Ошибка чтения файла письма: " + FileErrors.describe(e));
         }
 
     }
