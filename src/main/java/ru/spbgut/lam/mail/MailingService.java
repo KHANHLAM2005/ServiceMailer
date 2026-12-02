@@ -1,5 +1,6 @@
 package ru.spbgut.lam.mail;
 
+import jakarta.mail.AuthenticationFailedException;
 import jakarta.mail.MessagingException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -12,6 +13,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
+
 
 /**
  * Выполняет рассылку писем списку получателей.
@@ -31,6 +33,7 @@ public class MailingService {
     private static final String SMTP_HOST = "smtp.gmail.com";
     private static final int SMTP_PORT = 465;
     private static final String SUBJECT = "Плановые технические работы";
+    private static final String AUTH_ERROR = "неверный логин или пароль приложения";
 
     /**
      * Создаёт сервис рассылки.
@@ -80,15 +83,36 @@ public class MailingService {
     public List<SendResult> sendAll(List<Recipient> recipients, Consumer<SendResult> listener) {
         LOGGER.info("Начало рассылки: {} получателей", recipients.size());
         List<SendResult> results = new ArrayList<>();
-        for (int i = 0; i < recipients.size(); i++) {
-            SendResult result = sendOne(recipients.get(i));
-            results.add(result);
-            listener.accept(result);
-            if (i < recipients.size() - 1) {
-                pause();
+        try {
+            for (int i = 0; i < recipients.size(); i++) {
+                SendResult result = sendOne(recipients.get(i));
+                results.add(result);
+                listener.accept(result);
+                if (i < recipients.size() - 1) {
+                    pause();
+                }
             }
+        } catch (AuthenticationFailedException e) {
+            LOGGER.error("Ошибка авторизации, рассылка остановлена: {}", e.getMessage());
+            failRemaining(recipients, results, listener);
         }
         return results;
+    }
+
+    /**
+     * Отмечает неотправленными всех получателей, которым письмо ещё не отправлялось.
+     *
+     * @param recipients список всех получателей
+     * @param results    уже полученные результаты, дополняются этим методом
+     * @param listener   получатель результата каждой отправки
+     */
+    private void failRemaining(List<Recipient> recipients, List<SendResult> results, Consumer<SendResult> listener) {
+        recipients.subList(results.size(), recipients.size()).stream()
+                .map(recipient -> new SendResult(recipient, false, AUTH_ERROR))
+                .forEach(result -> {
+                    results.add(result);
+                    listener.accept(result);
+                });
     }
 
 
@@ -97,14 +121,17 @@ public class MailingService {
      *
      * @param recipient получатель
      * @return результат отправки
+     * @throws AuthenticationFailedException если сервер отклонил логин или пароль приложения
      */
-    private SendResult sendOne(Recipient recipient) {
+    private SendResult sendOne(Recipient recipient) throws AuthenticationFailedException {
         String text = messageTemplate.buildFor(recipient);
         try {
             LOGGER.debug("Отправка письма: {}", recipient.email());
             mailSender.send(recipient.email(), subject, text);
             LOGGER.info("Письмо отправлено: {}", recipient.email());
             return new SendResult(recipient, true, null);
+        } catch (AuthenticationFailedException e) {
+            throw e;
         } catch (MessagingException e) {
             LOGGER.error("Ошибка отправки {}: {}", recipient.email(), e.getMessage());
             return new SendResult(recipient, false, e.getMessage());
