@@ -10,6 +10,10 @@ import javafx.application.Application;
  */
 
 public final class GuiLauncher {
+
+    /**
+     * Закрытый конструктор: класс содержит только статический метод запуска.
+     */
     private GuiLauncher() {
     }
 

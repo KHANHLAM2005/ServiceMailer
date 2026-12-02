@@ -44,3 +44,8 @@ java -jar build/libs/ServiceMailer.jar
 
 Файл `config/credentials.enc` с зашифрованными учётными данными
 не хранится в репозитории и создаётся командой `--init`.
+Запуск графического интерфейса:
+
+```bash
+java -jar build/libs/ServiceMailer.jar --gui
+```

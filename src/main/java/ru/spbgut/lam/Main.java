@@ -3,6 +3,7 @@ package ru.spbgut.lam;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import ru.spbgut.lam.crypto.CredentialStore;
+import ru.spbgut.lam.gui.GuiLauncher;
 import ru.spbgut.lam.io.FileErrors;
 import ru.spbgut.lam.io.RecipientReader;
 import ru.spbgut.lam.mail.MailingService;
@@ -35,24 +36,28 @@ public class Main {
     private static final String MESSAGE_FILE = "data/message.txt";
     public static final String CREDENTIALS_FILE = "config/credentials.enc";
     private static final String INIT_ARGUMENT = "--init";
+    private static final String GUI_ARGUMENT = "--gui";
     private static final int MIN_MASTER_PASSWORD_LENGTH = 8;
     private static final Logger LOGGER = LogManager.getLogger(Main.class);
 
     /**
-     * Запускает приложение.
+     * Запускает приложение в одном из режимов.
      * <p>
+     * Без аргументов выполняется рассылка в консоли, {@code --init} запускает
+     * настройку учётных данных, {@code --gui} открывает графический интерфейс.
      * Непредвиденные ошибки перехватываются, чтобы приложение не завершалось аварийно.
      *
-     * @param args аргументы командной строки; {@code --init} запускает настройку
+     * @param args аргументы командной строки: {@code --init}, {@code --gui} или пусто
      */
     public static void main(String[] args) {
         System.out.println("ServiceMailer started");
         LOGGER.info("Программа запущена");
+        String mode = args.length > 0 ? args[0] : "";
         try {
-            if (args.length > 0 && args[0].equals(INIT_ARGUMENT)) {
-                runSetup();
-            } else {
-                runMailing();
+            switch (mode) {
+                case INIT_ARGUMENT -> runSetup();
+                case GUI_ARGUMENT -> GuiLauncher.main(args);
+                default -> runMailing();
             }
         } catch (RuntimeException e) {
             System.out.println("Непредвиденная ошибка: " + e.getMessage());
