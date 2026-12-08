@@ -47,4 +47,4 @@ config/
 logs/
 
 # Local D4 screenshots; review separately before sharing.
-/docs/Picture/
+/docs/
