@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Связи защиты и чтения файлов</title><style>
+*{box-sizing:border-box} body{margin:0;padding:16px;background:white;color:#111;font-family:Arial,sans-serif}main{max-width:1000px;margin:auto;min-width:0}.diagram-container{width:100%;overflow-x:auto}svg{display:block;width:100%;min-width:1000px}@page{size:A4 landscape;margin:20mm 10mm 20mm 30mm}@media print{body{padding:0}.diagram-container{overflow:visible}svg{min-width:0;width:250mm;height:auto}}
+</style></head><body><main><div class="diagram-container"><svg xmlns="http://www.w3.org/2000/svg" width="250mm" height="164.000mm" viewBox="0 0 1000 656" role="img" aria-labelledby="04_class_crypto_io_relations-title 04_class_crypto_io_relations-desc"><title id="04_class_crypto_io_relations-title">Связи защиты и чтения файлов</title><desc id="04_class_crypto_io_relations-desc">Представление связей; состав членов см. листы 01a–01g</desc><defs>
+<marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0,0 10,4 0,8" fill="#424b55"/></marker>
+<marker id="open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M 0 0 L 10 4 L 0 8" fill="none" stroke="#424b55" stroke-width="1.2"/></marker>
+<marker id="triangle" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto"><polygon points="0,0 12,6 0,12" fill="white" stroke="#111111"/></marker>
+</defs><rect width="1000" height="656" fill="white"/><text x="32" y="32" font-family="Times New Roman" font-size="26" font-weight="400" text-anchor="start" fill="#111111">Связи защиты и чтения файлов</text><text x="32" y="64" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Представление связей; состав членов см. листы 01a–01g</text><path d="M 164.0 212 L 164.0 280" fill="none" stroke="#424b55" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/><path d="M 144.0 212 L 144.0 240.0 Q 144.0 248 136.0 248.0 L 24.0 248.0 Q 16 248 16.0 256.0 L 16.0 404.0 Q 16 412 24.0 412.0 L 156.0 412.0 Q 164.0 412 164.0 420.0 L 164.0 432" fill="none" stroke="#424b55" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/><path d="M 632 153.0 L 644.0 153.0 Q 652 153.0 652.0 161.0 L 652.0 153.0 Q 652 161.0 660.0 161.0 L 704 161.0" fill="none" stroke="#424b55" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/><path d="M 500.0 194 L 500.0 280" fill="none" stroke="#424b55" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/><circle cx="668" cy="161.0" r="5" fill="white"/><path d="M 632 133.0 L 660.0 133.0 Q 668 133.0 668.0 141.0 L 668.0 454.0 Q 668 462.0 676.0 462.0 L 704 462.0" fill="none" stroke="#424b55" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#open)"/><circle cx="668" cy="442.0" r="5" fill="white"/><path d="M 632 310.0 L 644.0 310.0 Q 652 310.0 652.0 318.0 L 652.0 434.0 Q 652 442.0 660.0 442.0 L 704 442.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#open)"/><text x="644" y="298.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">0..*</text><text x="692" y="430.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="end" fill="#424b55">0..*</text><g data-node-id="CredentialStore"><title>CredentialStore</title>
+<rect x="32" y="112" width="264" height="100" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="164.0" y="142" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">CredentialStore</text>
+<line x1="32" x2="296" y1="156" y2="156" stroke="#8a939c"/>
+<text x="48" y="178" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">+ load(String):</text>
+<text x="48" y="196" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">Credentials</text>
+</g><g data-node-id="RecipientReader"><title>RecipientReader</title>
+<rect x="368" y="112" width="264" height="82" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="500.0" y="142" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">RecipientReader</text>
+<line x1="368" x2="632" y1="156" y2="156" stroke="#8a939c"/>
+<text x="384" y="178" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">+ read(Path): ReadResult</text>
+</g><g data-node-id="EmailValidator"><title>EmailValidator</title>
+<rect x="704" y="112" width="264" height="98" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="836.0" y="132" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#424b55">«utility»</text>
+<text x="836.0" y="158" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">EmailValidator</text>
+<line x1="704" x2="968" y1="172" y2="172" stroke="#8a939c"/>
+<text x="720" y="194" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">- EmailValidator()</text>
+</g><g data-node-id="CryptoService"><title>CryptoService</title>
+<rect x="32" y="280" width="264" height="98" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="164.0" y="300" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#424b55">«utility»</text>
+<text x="164.0" y="326" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">CryptoService</text>
+<line x1="32" x2="296" y1="340" y2="340" stroke="#8a939c"/>
+<text x="48" y="362" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">+ decrypt(...): String</text>
+</g><g data-node-id="ReadResult"><title>ReadResult</title>
+<rect x="368" y="280" width="264" height="60" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="500.0" y="300" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#424b55">«record»</text>
+<text x="500.0" y="326" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">ReadResult</text>
+</g><g data-node-id="Credentials"><title>Credentials</title>
+<rect x="32" y="432" width="264" height="98" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="164.0" y="452" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#424b55">«record»</text>
+<text x="164.0" y="478" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">Credentials</text>
+<line x1="32" x2="296" y1="492" y2="492" stroke="#8a939c"/>
+<text x="48" y="514" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">+ toString(): String</text>
+</g><g data-node-id="Recipient"><title>Recipient</title>
+<rect x="704" y="432" width="264" height="60" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="836.0" y="452" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#424b55">«record»</text>
+<text x="836.0" y="478" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">Recipient</text>
+</g><text x="32" y="572" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">FileErrors и его вызовы показаны на листе 01e и в алгоритмах CLI/GUI.</text><text x="32" y="591" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Стрелки: навигация (сплошная), зависимость (пунктир), наследование (полый треугольник).</text><text x="32" y="610" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Числа — кратности. Разрыв линии на пересечении означает отсутствие соединения.</text></svg></div></main></body></html>

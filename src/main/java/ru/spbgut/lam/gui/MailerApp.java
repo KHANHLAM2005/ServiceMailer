@@ -17,8 +17,8 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import ru.spbgut.lam.Main;
 import ru.spbgut.lam.crypto.CredentialStore;
-import ru.spbgut.lam.io.RecipientReader;
 import ru.spbgut.lam.io.FileErrors;
+import ru.spbgut.lam.io.RecipientReader;
 import ru.spbgut.lam.mail.MailingService;
 import ru.spbgut.lam.model.Credentials;
 import ru.spbgut.lam.model.ReadResult;
@@ -238,6 +238,15 @@ public class MailerApp extends Application {
         return new Task<>() {
             private int processed;
 
+            /**
+             * Выполняет рассылку в фоновом потоке.
+             * <p>
+             * При получении каждого результата обновляет счётчик обработанных
+             * получателей и прогресс. Изменение статуса строки таблицы
+             * передаётся в поток JavaFX через {@code Platform.runLater}.
+             *
+             * @return результаты обработки получателей, включая ошибки отправки
+             */
             @Override
             protected List<SendResult> call() {
                 return service.sendAll(recipients, result -> {

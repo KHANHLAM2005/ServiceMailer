@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="250mm" height="166.000mm" viewBox="0 0 1000 664" role="img" aria-labelledby="01a_class_entry-title 01a_class_entry-desc" id="d-01a_class_entry-root"><title id="01a_class_entry-title">Классы точки входа</title><desc id="01a_class_entry-desc">Поля и явно объявленные операции</desc><defs>
+      <style>#d-01a_class_entry-root { color: #111; font-family: Arial,sans-serif; }
+      #d-01a_class_entry-root .diagram-container { width:100%;overflow-x:auto }
+      @media print {
+#d-01a_class_entry-root .diagram-container { overflow:visible }
+}</style>
+<marker id="d-01a_class_entry-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0,0 10,4 0,8" fill="#424b55"/></marker>
+<marker id="d-01a_class_entry-open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M 0 0 L 10 4 L 0 8" fill="none" stroke="#424b55" stroke-width="1.2"/></marker>
+<marker id="d-01a_class_entry-triangle" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto"><polygon points="0,0 12,6 0,12" fill="white" stroke="#111111"/></marker>
+</defs><rect width="1000" height="664" fill="white"/><text x="32" y="32" font-family="Times New Roman" font-size="26" font-weight="400" text-anchor="start" fill="#111111">Классы точки входа</text><text x="32" y="64" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Поля и явно объявленные операции</text><g data-node-id="Main"><title>Main</title>
+<rect x="32" y="112" width="448" height="444" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="256.0" y="142" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">Main</text>
+<line x1="32" x2="480" y1="156" y2="156" stroke="#8a939c"/>
+<text x="48" y="178" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- RECIPIENTS_FILE: String</text>
+<text x="48" y="196" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- MESSAGE_FILE: String</text>
+<text x="48" y="214" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">+ CREDENTIALS_FILE: String</text>
+<text x="48" y="232" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- INIT_ARGUMENT: String</text>
+<text x="48" y="250" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- GUI_ARGUMENT: String</text>
+<text x="48" y="268" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- MIN_MASTER_PASSWORD_LENGTH: int</text>
+<text x="48" y="286" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- LOGGER: Logger</text>
+<line x1="32" x2="480" y1="302" y2="302" stroke="#8a939c"/>
+<text x="48" y="324" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">+ main(String[]): void</text>
+<text x="48" y="342" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- runMailing(): void</text>
+<text x="48" y="360" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- printReadResult(ReadResult): void</text>
+<text x="48" y="378" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- createMailingService(Credentials):</text>
+<text x="48" y="396" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">MailingService</text>
+<text x="48" y="414" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- printSendResults(List&lt;SendResult&gt;): void</text>
+<text x="48" y="432" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- formatSendResult(SendResult): String</text>
+<text x="48" y="450" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- runSetup(): void</text>
+<text x="48" y="468" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- ask(Scanner, String): String</text>
+<text x="48" y="486" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- validateSetupInput(String, String, String,</text>
+<text x="48" y="504" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">String): String</text>
+<text x="48" y="522" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- saveCredentials(Credentials, String): void</text>
+<text x="48" y="540" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- loadCredentials(): Credentials</text>
+</g><g data-node-id="GuiLauncher"><title>GuiLauncher</title>
+<rect x="520" y="112" width="448" height="116" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="744.0" y="132" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#424b55">«utility»</text>
+<text x="744.0" y="158" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">GuiLauncher</text>
+<line x1="520" x2="968" y1="172" y2="172" stroke="#8a939c"/>
+<text x="536" y="194" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">- GuiLauncher()</text>
+<text x="536" y="212" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">+ main(String[]): void</text>
+</g><text x="32" y="598" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Главная точка входа и оболочка запуска JavaFX. Связи см. лист 02.</text><text x="32" y="617" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Подчёркнуто: static. Знаки + / −: public / private. Неявные члены Java не перечислены.</text></svg>

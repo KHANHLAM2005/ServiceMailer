@@ -1,0 +1,73 @@
+digraph ServiceMailer {
+  graph [fontname="DejaVu Sans", fontsize=20, labelloc=t, label=<<B>Обзорная диаграмма классов ServiceMailer</B><BR/> >, rankdir=TB, nodesep=0.45, ranksep=0.75, splines=spline, newrank=true, pad=0.4, bgcolor="white", compound=true, forcelabels=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+  edge [fontname="DejaVu Sans", fontsize=9, arrowsize=0.8];
+  subgraph "cluster_root" {
+    label=<<B>ru.spbgut.lam</B>>; labeljust=l; fontsize=12; style="rounded,dashed"; color="#7F7F7F"; fontcolor="#7F7F7F"; penwidth=1.4;
+    "Main" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7F7F7F" BGCOLOR="white" STYLE="ROUNDED"><TR><TD BGCOLOR="#F2F2F2" CELLPADDING="6"><B>Main</B></TD></TR></TABLE>>];
+  }
+  subgraph "cluster_gui" {
+    label=<<B>ru.spbgut.lam.gui</B>>; labeljust=l; fontsize=12; style="rounded,dashed"; color="#3C8D50"; fontcolor="#3C8D50"; penwidth=1.4;
+    "GuiLauncher" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#3C8D50" BGCOLOR="white" STYLE="ROUNDED"><TR><TD BGCOLOR="#E6F4EA" CELLPADDING="6"><FONT POINT-SIZE="9" COLOR="#555555">«utility»</FONT><BR/><B>GuiLauncher</B></TD></TR></TABLE>>];
+    "MailerApp" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#3C8D50" BGCOLOR="white" STYLE="ROUNDED"><TR><TD BGCOLOR="#E6F4EA" CELLPADDING="6"><B>MailerApp</B></TD></TR></TABLE>>];
+    "RecipientRow" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#3C8D50" BGCOLOR="white" STYLE="ROUNDED"><TR><TD BGCOLOR="#E6F4EA" CELLPADDING="6"><B>RecipientRow</B></TD></TR></TABLE>>];
+  }
+  subgraph "cluster_io" {
+    label=<<B>ru.spbgut.lam.io</B>>; labeljust=l; fontsize=12; style="rounded,dashed"; color="#C9781E"; fontcolor="#C9781E"; penwidth=1.4;
+    "RecipientReader" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#C9781E" BGCOLOR="white" STYLE="ROUNDED"><TR><TD BGCOLOR="#FDEBD8" CELLPADDING="6"><B>RecipientReader</B></TD></TR></TABLE>>];
+    "FileErrors" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#C9781E" BGCOLOR="white" STYLE="ROUNDED"><TR><TD BGCOLOR="#FDEBD8" CELLPADDING="6"><FONT POINT-SIZE="9" COLOR="#555555">«utility»</FONT><BR/><B>FileErrors</B></TD></TR></TABLE>>];
+  }
+  subgraph "cluster_mail" {
+    label=<<B>ru.spbgut.lam.mail</B>>; labeljust=l; fontsize=12; style="rounded,dashed"; color="#3A6EA8"; fontcolor="#3A6EA8"; penwidth=1.4;
+    "MailingService" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#3A6EA8" BGCOLOR="white" STYLE="ROUNDED"><TR><TD BGCOLOR="#E3EEFA" CELLPADDING="6"><B>MailingService</B></TD></TR></TABLE>>];
+    "MailSender" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#3A6EA8" BGCOLOR="white" STYLE="ROUNDED"><TR><TD BGCOLOR="#E3EEFA" CELLPADDING="6"><B>MailSender</B></TD></TR></TABLE>>];
+    "MessageTemplate" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#3A6EA8" BGCOLOR="white" STYLE="ROUNDED"><TR><TD BGCOLOR="#E3EEFA" CELLPADDING="6"><B>MessageTemplate</B></TD></TR></TABLE>>];
+    "MailConfig" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#3A6EA8" BGCOLOR="white" STYLE="ROUNDED"><TR><TD BGCOLOR="#E3EEFA" CELLPADDING="6"><FONT POINT-SIZE="9" COLOR="#555555">«record»</FONT><BR/><B>MailConfig</B></TD></TR></TABLE>>];
+  }
+  subgraph "cluster_crypto" {
+    label=<<B>ru.spbgut.lam.crypto</B>>; labeljust=l; fontsize=12; style="rounded,dashed"; color="#7A53A6"; fontcolor="#7A53A6"; penwidth=1.4;
+    "CredentialStore" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7A53A6" BGCOLOR="white" STYLE="ROUNDED"><TR><TD BGCOLOR="#EEE6F7" CELLPADDING="6"><B>CredentialStore</B></TD></TR></TABLE>>];
+    "CryptoService" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7A53A6" BGCOLOR="white" STYLE="ROUNDED"><TR><TD BGCOLOR="#EEE6F7" CELLPADDING="6"><FONT POINT-SIZE="9" COLOR="#555555">«utility»</FONT><BR/><B>CryptoService</B></TD></TR></TABLE>>];
+  }
+  subgraph "cluster_model" {
+    label=<<B>ru.spbgut.lam.model</B>>; labeljust=l; fontsize=12; style="rounded,dashed"; color="#B8962E"; fontcolor="#B8962E"; penwidth=1.4;
+    "Credentials" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#B8962E" BGCOLOR="white" STYLE="ROUNDED"><TR><TD BGCOLOR="#FFF6D6" CELLPADDING="6"><FONT POINT-SIZE="9" COLOR="#555555">«record»</FONT><BR/><B>Credentials</B></TD></TR></TABLE>>];
+    "Recipient" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#B8962E" BGCOLOR="white" STYLE="ROUNDED"><TR><TD BGCOLOR="#FFF6D6" CELLPADDING="6"><FONT POINT-SIZE="9" COLOR="#555555">«record»</FONT><BR/><B>Recipient</B></TD></TR></TABLE>>];
+    "ReadResult" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#B8962E" BGCOLOR="white" STYLE="ROUNDED"><TR><TD BGCOLOR="#FFF6D6" CELLPADDING="6"><FONT POINT-SIZE="9" COLOR="#555555">«record»</FONT><BR/><B>ReadResult</B></TD></TR></TABLE>>];
+    "SendResult" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#B8962E" BGCOLOR="white" STYLE="ROUNDED"><TR><TD BGCOLOR="#FFF6D6" CELLPADDING="6"><FONT POINT-SIZE="9" COLOR="#555555">«record»</FONT><BR/><B>SendResult</B></TD></TR></TABLE>>];
+  }
+  subgraph "cluster_validation" {
+    label=<<B>ru.spbgut.lam.validation</B>>; labeljust=l; fontsize=12; style="rounded,dashed"; color="#B0507A"; fontcolor="#B0507A"; penwidth=1.4;
+    "EmailValidator" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#B0507A" BGCOLOR="white" STYLE="ROUNDED"><TR><TD BGCOLOR="#FBE6EE" CELLPADDING="6"><FONT POINT-SIZE="9" COLOR="#555555">«utility»</FONT><BR/><B>EmailValidator</B></TD></TR></TABLE>>];
+  }
+  subgraph "cluster_ext" {
+    label=<<B>Внешние библиотеки</B>>; labeljust=l; fontsize=12; style="rounded,dashed"; color="#9E9E9E"; fontcolor="#9E9E9E"; penwidth=1.4;
+    "Application" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#9E9E9E" BGCOLOR="white" STYLE="ROUNDED"><TR><TD BGCOLOR="#FFFFFF" CELLPADDING="6"><FONT POINT-SIZE="9" COLOR="#555555">«JavaFX»</FONT><BR/><B>Application</B></TD></TR></TABLE>>];
+  }
+  "MailerApp" -> "Application" [arrowhead=onormal, style=solid, color="#333333"];
+  "GuiLauncher" -> "MailerApp" [arrowhead=vee, style=dashed, color="#8A8A8A", xlabel=<<FONT POINT-SIZE="9" COLOR="#444444">launch</FONT>>];
+  "Main" -> "GuiLauncher" [arrowhead=vee, style=dashed, color="#8A8A8A", xlabel=<<FONT POINT-SIZE="9" COLOR="#444444">режим --gui</FONT>>];
+  "Main" -> "CredentialStore" [arrowhead=vee, style=dashed, color="#8A8A8A"];
+  "Main" -> "RecipientReader" [arrowhead=vee, style=dashed, color="#8A8A8A"];
+  "Main" -> "MailingService" [arrowhead=vee, style=dashed, color="#8A8A8A", xlabel=<<FONT POINT-SIZE="9" COLOR="#444444">create</FONT>>];
+  "Main" -> "FileErrors" [arrowhead=vee, style=dashed, color="#8A8A8A"];
+  "Main" -> "EmailValidator" [arrowhead=vee, style=dashed, color="#8A8A8A"];
+  "MailerApp" -> "RecipientRow" [arrowtail=diamond, dir=back, arrowhead=vee, style=solid, color="#3A6EA8", penwidth=1.6, xlabel=<<FONT POINT-SIZE="9" COLOR="#444444">rows  0..*</FONT>>];
+  "MailerApp" -> "RecipientReader" [arrowhead=vee, style=dashed, color="#8A8A8A"];
+  "MailerApp" -> "CredentialStore" [arrowhead=vee, style=dashed, color="#8A8A8A"];
+  "MailerApp" -> "MailingService" [arrowhead=vee, style=dashed, color="#8A8A8A", xlabel=<<FONT POINT-SIZE="9" COLOR="#444444">create</FONT>>];
+  "MailerApp" -> "FileErrors" [arrowhead=vee, style=dashed, color="#8A8A8A"];
+  "RecipientRow" -> "Recipient" [arrowhead=vee, style=solid, color="#555555", xlabel=<<FONT POINT-SIZE="9" COLOR="#444444">1</FONT>>];
+  "RecipientReader" -> "EmailValidator" [arrowhead=vee, style=dashed, color="#8A8A8A"];
+  "RecipientReader" -> "ReadResult" [arrowhead=vee, style=dashed, color="#8A8A8A", xlabel=<<FONT POINT-SIZE="9" COLOR="#444444">create</FONT>>];
+  "MailingService" -> "MailSender" [arrowtail=diamond, dir=back, arrowhead=vee, style=solid, color="#3A6EA8", penwidth=1.6, xlabel=<<FONT POINT-SIZE="9" COLOR="#444444">1</FONT>>];
+  "MailingService" -> "MessageTemplate" [arrowtail=diamond, dir=back, arrowhead=vee, style=solid, color="#3A6EA8", penwidth=1.6, xlabel=<<FONT POINT-SIZE="9" COLOR="#444444">1</FONT>>];
+  "MailingService" -> "SendResult" [arrowhead=vee, style=dashed, color="#8A8A8A", xlabel=<<FONT POINT-SIZE="9" COLOR="#444444">create</FONT>>];
+  "MailSender" -> "MailConfig" [arrowhead=vee, style=solid, color="#555555", xlabel=<<FONT POINT-SIZE="9" COLOR="#444444">1</FONT>>];
+  "CredentialStore" -> "CryptoService" [arrowhead=vee, style=dashed, color="#8A8A8A", xlabel=<<FONT POINT-SIZE="9" COLOR="#444444">AES-256-GCM</FONT>>];
+  "CredentialStore" -> "Credentials" [arrowhead=vee, style=dashed, color="#8A8A8A"];
+  "ReadResult" -> "Recipient" [arrowhead=vee, style=solid, color="#555555", xlabel=<<FONT POINT-SIZE="9" COLOR="#444444">0..*</FONT>>];
+  "SendResult" -> "Recipient" [arrowhead=vee, style=solid, color="#555555", xlabel=<<FONT POINT-SIZE="9" COLOR="#444444">1</FONT>>];
+  legend [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="2" CELLPADDING="3" COLOR="#9E9E9E"><TR><TD COLSPAN="2"><B>Обозначения</B></TD></TR><TR><TD ALIGN="LEFT">——▷</TD><TD ALIGN="LEFT">наследование</TD></TR><TR><TD ALIGN="LEFT"><FONT COLOR="#3A6EA8">◆——&gt;</FONT></TD><TD ALIGN="LEFT">композиция</TD></TR><TR><TD ALIGN="LEFT">——&gt;</TD><TD ALIGN="LEFT">ассоциация</TD></TR><TR><TD ALIGN="LEFT"><FONT COLOR="#8A8A8A">- - -&gt;</FONT></TD><TD ALIGN="LEFT">зависимость (использует)</TD></TR></TABLE>>];
+  { rank=sink; legend; }
+}

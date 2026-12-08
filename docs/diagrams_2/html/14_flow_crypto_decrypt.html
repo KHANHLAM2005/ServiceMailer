@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Расшифровка и проверка целостности</title><style>
+*{box-sizing:border-box} body{margin:0;padding:16px;background:white;color:#111;font-family:Arial,sans-serif}main{max-width:720px;margin:auto;min-width:0}.diagram-container{width:100%;overflow-x:auto}svg{display:block;width:100%;min-width:720px}@page{size:A4 portrait;margin:20mm 10mm 20mm 30mm}@media print{body{padding:0}.diagram-container{overflow:visible}svg{min-width:0;width:170mm;height:auto}}
+</style></head><body><main><div class="diagram-container"><svg xmlns="http://www.w3.org/2000/svg" width="170mm" height="192.667mm" viewBox="0 0 720 816" role="img" aria-labelledby="14_flow_crypto_decrypt-title 14_flow_crypto_decrypt-desc"><title id="14_flow_crypto_decrypt-title">Расшифровка и проверка целостности</title><desc id="14_flow_crypto_decrypt-desc">Расшифровка и проверка целостности</desc><defs>
+<marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0,0 10,4 0,8" fill="#424b55"/></marker>
+<marker id="open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M 0 0 L 10 4 L 0 8" fill="none" stroke="#424b55" stroke-width="1.2"/></marker>
+<marker id="triangle" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto"><polygon points="0,0 12,6 0,12" fill="white" stroke="#111111"/></marker>
+</defs><rect width="720" height="816" fill="white"/><text x="32" y="32" font-family="Times New Roman" font-size="26" font-weight="400" text-anchor="start" fill="#111111">Расшифровка и проверка целостности</text><path d="M 224.0 168.0 L 224.0 196.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="230.0" y="171.0" width="30.75" height="20" fill="white"/><text x="236.0" y="187.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#174a70">ДА</text><path d="M 400.0 134.0 L 412.0 134.0 Q 420 134.0 420.0 126.0 L 420.0 134.0 Q 420 126.0 428.0 126.0 L 480 126.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="420.125" y="102.0" width="39.75" height="20" fill="white"/><text x="440.0" y="118.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#174a70">НЕТ</text><path d="M 224.0 264.0 L 224.0 292" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="230.0" y="267.0" width="30.75" height="20" fill="white"/><text x="236.0" y="283.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#174a70">ДА</text><path d="M 400.0 230.0 L 418.0 230.0 Q 420 230.0 420.0 228.0 L 420.0 230.0 Q 420 228.0 422.0 228.0 L 480 228.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="420.125" y="201.0" width="39.75" height="20" fill="white"/><text x="440.0" y="217.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#174a70">НЕТ</text><path d="M 224.0 356 L 224.0 384" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M 224.0 448 L 224.0 476.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M 224.0 580.0 L 224.0 608" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="230.0" y="583.0" width="30.75" height="20" fill="white"/><text x="236.0" y="599.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#174a70">ДА</text><path d="M 400.0 528.0 L 412.0 528.0 Q 420 528.0 420.0 520.0 L 420.0 526.0 Q 420 518.0 428.0 518.0 L 480 518.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="420.125" y="495.0" width="39.75" height="20" fill="white"/><text x="440.0" y="511.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#174a70">НЕТ</text><g data-node-id="base64"><title>Base64 корректен?</title>
+<polygon points="224.0,100 400,134.0 224.0,168 48,134.0" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="139.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">Base64 корректен?</text>
+</g><g data-node-id="format"><title>Ошибка формата</title>
+<rect x="480" y="100" width="208" height="52" rx="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="584.0" y="131.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">Ошибка формата</text>
+</g><g data-node-id="len"><title>Не менее 44 байт?</title>
+<polygon points="224.0,196 400,230.0 224.0,264 48,230.0" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="235.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">Не менее 44 байт?</text>
+</g><g data-node-id="short"><title>Данные слишком короткие</title>
+<rect x="480" y="196" width="208" height="64" rx="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="584.0" y="223.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">Данные слишком</text>
+<text x="584.0" y="243.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">короткие</text>
+</g><g data-node-id="slice"><title>Отделить salt[16], IV[12]
+и оставшийся ciphertext + tag</title>
+<rect x="48" y="292" width="352" height="64" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="319.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">Отделить salt[16], IV[12]</text>
+<text x="224.0" y="339.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">и оставшийся ciphertext + tag</text>
+</g><g data-node-id="key"><title>Детерминированно получить ключ
+из мастер-пароля и salt (PBKDF2)</title>
+<rect x="48" y="384" width="352" height="64" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="411.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">Детерминированно получить ключ</text>
+<text x="224.0" y="431.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">из мастер-пароля и salt (PBKDF2)</text>
+</g><g data-node-id="gcm"><title>AES-GCM doFinal:
+тег подтверждён?</title>
+<polygon points="224.0,476 400,528.0 224.0,580 48,528.0" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="523.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">AES-GCM doFinal:</text>
+<text x="224.0" y="543.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">тег подтверждён?</text>
+</g><g data-node-id="tag"><title>AEADBadTagException
+Пароль неверен или данные изменены</title>
+<rect x="480" y="476" width="208" height="84" rx="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="584.0" y="503.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">AEADBadTagException</text>
+<text x="584.0" y="523.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">Пароль неверен или</text>
+<text x="584.0" y="543.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">данные изменены</text>
+</g><g data-node-id="return"><title>Вернуть расшифрованную строку UTF-8</title>
+<rect x="48" y="608" width="352" height="64" rx="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="635.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">Вернуть расшифрованную строку</text>
+<text x="224.0" y="655.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">UTF-8</text>
+</g><text x="32" y="714" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Base64.decode и длина: ошибка оборачивается в GeneralSecurityException. 44 =</text><text x="32" y="733" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">salt[16] + IV[12] + tag[16].</text><text x="32" y="752" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Другие GeneralSecurityException также передаются вызывающему коду. Проверка</text><text x="32" y="771" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">структуры credentials выполняется выше.</text></svg></div></main></body></html>

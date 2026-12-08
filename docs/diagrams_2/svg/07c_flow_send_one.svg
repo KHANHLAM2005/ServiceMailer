@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="170mm" height="141.667mm" viewBox="0 0 720 600" role="img" aria-labelledby="07c_flow_send_one-title 07c_flow_send_one-desc" id="d-07c_flow_send_one-root"><title id="07c_flow_send_one-title">Результат отправки одному получателю</title><desc id="07c_flow_send_one-desc">Результат отправки одному получателю</desc><defs>
+      <style>#d-07c_flow_send_one-root { color: #111; font-family: Arial,sans-serif; }
+      #d-07c_flow_send_one-root .diagram-container { width:100%;overflow-x:auto }
+      @media print {
+#d-07c_flow_send_one-root .diagram-container { overflow:visible }
+}</style>
+<marker id="d-07c_flow_send_one-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0,0 10,4 0,8" fill="#424b55"/></marker>
+<marker id="d-07c_flow_send_one-open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M 0 0 L 10 4 L 0 8" fill="none" stroke="#424b55" stroke-width="1.2"/></marker>
+<marker id="d-07c_flow_send_one-triangle" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto"><polygon points="0,0 12,6 0,12" fill="white" stroke="#111111"/></marker>
+</defs><rect width="720" height="600" fill="white"/><text x="32" y="32" font-family="Times New Roman" font-size="26" font-weight="400" text-anchor="start" fill="#111111">Результат отправки одному получателю</text><path d="M 224.0 152 L 224.0 180.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#d-07c_flow_send_one-arrow)"/><path d="M 224.0 260.0 L 224.0 392" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#d-07c_flow_send_one-arrow)"/><rect x="230.0" y="315.0" width="30.75" height="20" fill="white"/><text x="236.0" y="331.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#174a70">ДА</text><path d="M 400.0 220.0 L 412.0 220.0 Q 420 220.0 420.0 228.0 L 420.0 264.0 Q 420 272 428.0 272.0 L 480 272.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#d-07c_flow_send_one-arrow)"/><rect x="420.125" y="218.0" width="39.75" height="20" fill="white"/><text x="440.0" y="234.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#174a70">НЕТ</text><g data-node-id="text"><title>text = buildFor(recipient)</title>
+<rect x="48" y="100" width="352" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="131.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">text = buildFor(recipient)</text>
+</g><g data-node-id="try"><title>SMTP-вызов
+без ошибки?</title>
+<polygon points="224.0,180 400,220.0 224.0,260 48,220.0" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="215.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">SMTP-вызов</text>
+<text x="224.0" y="235.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">без ошибки?</text>
+</g><g data-node-id="error"><title>Отказ аутентификации:
+пробросить исключение;
+другая ошибка SMTP:
+результат с sent=false
+и текстом ошибки</title>
+<rect x="480" y="180" width="208" height="184" rx="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="584.0" y="207.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">Отказ</text>
+<text x="584.0" y="227.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">аутентификации:</text>
+<text x="584.0" y="247.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">пробросить</text>
+<text x="584.0" y="267.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">исключение;</text>
+<text x="584.0" y="287.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">другая ошибка SMTP:</text>
+<text x="584.0" y="307.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">результат с</text>
+<text x="584.0" y="327.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">sent=false</text>
+<text x="584.0" y="347.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">и текстом ошибки</text>
+</g><g data-node-id="success"><title>Log INFO
+SendResult(recipient, true, null)</title>
+<rect x="48" y="392" width="352" height="64" rx="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="419.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">Log INFO</text>
+<text x="224.0" y="439.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">SendResult(recipient, true, null)</text>
+</g><text x="32" y="498" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">MailSender.send создаёт MIME-письмо UTF-8 и вызывает Transport.send. Отказ:</text><text x="32" y="517" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">AuthenticationFailedException.</text><text x="32" y="536" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Другой MessagingException → SendResult(recipient, false, e.getMessage()).</text><text x="32" y="555" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">sent=true не подтверждает Inbox.</text></svg>

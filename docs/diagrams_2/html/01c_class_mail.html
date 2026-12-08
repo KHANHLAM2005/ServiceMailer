@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Классы рассылки и шаблона</title><style>
+*{box-sizing:border-box} body{margin:0;padding:16px;background:white;color:#111;font-family:Arial,sans-serif}main{max-width:1000px;margin:auto;min-width:0}.diagram-container{width:100%;overflow-x:auto}svg{display:block;width:100%;min-width:1000px}@page{size:A4 landscape;margin:20mm 10mm 20mm 30mm}@media print{body{padding:0}.diagram-container{overflow:visible}svg{min-width:0;width:250mm;height:auto}}
+</style></head><body><main><div class="diagram-container"><svg xmlns="http://www.w3.org/2000/svg" width="250mm" height="161.000mm" viewBox="0 0 1000 644" role="img" aria-labelledby="01c_class_mail-title 01c_class_mail-desc"><title id="01c_class_mail-title">Классы рассылки и шаблона</title><desc id="01c_class_mail-desc">Поля и явно объявленные операции</desc><defs>
+<marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0,0 10,4 0,8" fill="#424b55"/></marker>
+<marker id="open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M 0 0 L 10 4 L 0 8" fill="none" stroke="#424b55" stroke-width="1.2"/></marker>
+<marker id="triangle" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto"><polygon points="0,0 12,6 0,12" fill="white" stroke="#111111"/></marker>
+</defs><rect width="1000" height="644" fill="white"/><text x="32" y="32" font-family="Times New Roman" font-size="26" font-weight="400" text-anchor="start" fill="#111111">Классы рассылки и шаблона</text><text x="32" y="64" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Поля и явно объявленные операции</text><g data-node-id="MailingService"><title>MailingService</title>
+<rect x="32" y="112" width="448" height="426" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="256.0" y="142" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">MailingService</text>
+<line x1="32" x2="480" y1="156" y2="156" stroke="#8a939c"/>
+<text x="48" y="178" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">- mailSender: MailSender</text>
+<text x="48" y="196" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">- messageTemplate: MessageTemplate</text>
+<text x="48" y="214" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">- subject: String</text>
+<text x="48" y="232" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- DELAY_BETWEEN_MAIL_MS: long</text>
+<text x="48" y="250" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- SMTP_HOST: String</text>
+<text x="48" y="268" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- SMTP_PORT: int</text>
+<text x="48" y="286" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- AUTH_ERROR: String</text>
+<text x="48" y="304" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- LOGGER: Logger</text>
+<text x="48" y="322" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- SUBJECT: String</text>
+<line x1="32" x2="480" y1="338" y2="338" stroke="#8a939c"/>
+<text x="48" y="360" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">+ MailingService(MailSender, MessageTemplate,</text>
+<text x="48" y="378" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">String)</text>
+<text x="48" y="396" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">+ create(Credentials, Path): MailingService</text>
+<text x="48" y="414" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">+ sendAll(List&lt;Recipient&gt;): List&lt;SendResult&gt;</text>
+<text x="48" y="432" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">+ sendAll(List&lt;Recipient&gt;,</text>
+<text x="48" y="450" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">Consumer&lt;SendResult&gt;): List&lt;SendResult&gt;</text>
+<text x="48" y="468" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">- failRemaining(List&lt;Recipient&gt;,</text>
+<text x="48" y="486" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">List&lt;SendResult&gt;, Consumer&lt;SendResult&gt;): void</text>
+<text x="48" y="504" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">- sendOne(Recipient): SendResult</text>
+<text x="48" y="522" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">- pause(): void</text>
+</g><g data-node-id="MessageTemplate"><title>MessageTemplate</title>
+<rect x="520" y="112" width="448" height="192" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="744.0" y="142" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">MessageTemplate</text>
+<line x1="520" x2="968" y1="156" y2="156" stroke="#8a939c"/>
+<text x="536" y="178" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- NAME_PLACEHOLDER: String</text>
+<text x="536" y="196" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- GREETING: String</text>
+<text x="536" y="214" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">- body: String</text>
+<line x1="520" x2="968" y1="230" y2="230" stroke="#8a939c"/>
+<text x="536" y="252" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">+ MessageTemplate(String)</text>
+<text x="536" y="270" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">+ buildFor(Recipient): String</text>
+<text x="536" y="288" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">+ fromFile(Path): MessageTemplate</text>
+</g><text x="32" y="580" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Объекты sender и template передаются в constructor; композиция не предполагается.</text><text x="32" y="599" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Подчёркнуто: static. Знаки + / −: public / private. Неявные члены Java не перечислены.</text></svg></div></main></body></html>

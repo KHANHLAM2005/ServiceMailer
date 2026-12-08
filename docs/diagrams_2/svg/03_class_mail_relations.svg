@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="250mm" height="164.000mm" viewBox="0 0 1000 656" role="img" aria-labelledby="03_class_mail_relations-title 03_class_mail_relations-desc" id="d-03_class_mail_relations-root"><title id="03_class_mail_relations-title">Связи рассылки и модели</title><desc id="03_class_mail_relations-desc">Представление связей; состав членов см. листы 01a–01g</desc><defs>
+      <style>#d-03_class_mail_relations-root { color: #111; font-family: Arial,sans-serif; }
+      #d-03_class_mail_relations-root .diagram-container { width:100%;overflow-x:auto }
+      @media print {
+#d-03_class_mail_relations-root .diagram-container { overflow:visible }
+}</style>
+<marker id="d-03_class_mail_relations-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0,0 10,4 0,8" fill="#424b55"/></marker>
+<marker id="d-03_class_mail_relations-open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M 0 0 L 10 4 L 0 8" fill="none" stroke="#424b55" stroke-width="1.2"/></marker>
+<marker id="d-03_class_mail_relations-triangle" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto"><polygon points="0,0 12,6 0,12" fill="white" stroke="#111111"/></marker>
+</defs><rect width="1000" height="656" fill="white"/><text x="32" y="32" font-family="Times New Roman" font-size="26" font-weight="400" text-anchor="start" fill="#111111">Связи рассылки и модели</text><text x="32" y="64" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Представление связей; состав членов см. листы 01a–01g</text><path d="M 296 162.0 L 308.0 162.0 Q 316 162.0 316.0 170.0 L 316.0 408.0 Q 316 416 324.0 416.0 L 676.0 416.0 Q 684 416 684.0 424.0 L 684.0 454.0 Q 684 462.0 692.0 462.0 L 704 462.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#d-03_class_mail_relations-open)"/><text x="308" y="150.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">0..*</text><text x="692" y="450.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="end" fill="#424b55">1</text><circle cx="316" cy="321.0" r="5" fill="white"/><path d="M 368 162.0 L 356.0 162.0 Q 348 162.0 348.0 170.0 L 348.0 313.0 Q 348 321.0 340.0 321.0 L 296 321.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#d-03_class_mail_relations-open)"/><text x="356" y="150.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="end" fill="#424b55">0..*</text><text x="308" y="309.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">1</text><path d="M 632 162.0 L 644.0 162.0 Q 652 162.0 652.0 170.0 L 652.0 322.0 Q 652 330.0 660.0 330.0 L 704 330.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#d-03_class_mail_relations-open)"/><text x="644" y="150.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">0..*</text><text x="692" y="318.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="end" fill="#424b55">1</text><path d="M 164.0 362 L 164.0 432" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#d-03_class_mail_relations-open)"/><text x="176.0" y="384" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">0..*</text><text x="176.0" y="420" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">1</text><circle cx="500.0" cy="416" r="5" fill="white"/><path d="M 500.0 212 L 500.0 432" fill="none" stroke="#424b55" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#d-03_class_mail_relations-open)"/><path d="M 836.0 380 L 836.0 432" fill="none" stroke="#424b55" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#d-03_class_mail_relations-open)"/><circle cx="684" cy="442.0" r="5" fill="white"/><path d="M 632 462.0 L 644.0 462.0 Q 652 462.0 652.0 454.0 L 652.0 450.0 Q 652 442.0 660.0 442.0 L 704 442.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#d-03_class_mail_relations-open)"/><text x="644" y="450.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">0..*</text><text x="692" y="430.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="end" fill="#424b55">1</text><circle cx="668" cy="330.0" r="5" fill="white"/><circle cx="668" cy="416" r="5" fill="white"/><circle cx="668" cy="442.0" r="5" fill="white"/><path d="M 632 142.0 L 660.0 142.0 Q 668 142.0 668.0 150.0 L 668.0 474.0 Q 668 482.0 676.0 482.0 L 704 482.0" fill="none" stroke="#424b55" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#d-03_class_mail_relations-open)"/><g data-node-id="RecipientRow"><title>RecipientRow</title>
+<rect x="32" y="112" width="264" height="100" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="164.0" y="142" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">RecipientRow</text>
+<line x1="32" x2="296" y1="156" y2="156" stroke="#8a939c"/>
+<text x="48" y="178" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">+ statusProperty():</text>
+<text x="48" y="196" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">StringProperty</text>
+</g><g data-node-id="MailingService"><title>MailingService</title>
+<rect x="368" y="112" width="264" height="100" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="500.0" y="142" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">MailingService</text>
+<line x1="368" x2="632" y1="156" y2="156" stroke="#8a939c"/>
+<text x="384" y="178" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">+ sendAll(...):</text>
+<text x="384" y="196" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">List&lt;SendResult&gt;</text>
+</g><g data-node-id="MailSender"><title>MailSender</title>
+<rect x="32" y="280" width="264" height="82" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="164.0" y="310" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">MailSender</text>
+<line x1="32" x2="296" y1="324" y2="324" stroke="#8a939c"/>
+<text x="48" y="346" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">+ send(...): void</text>
+</g><g data-node-id="MessageTemplate"><title>MessageTemplate</title>
+<rect x="704" y="280" width="264" height="100" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="836.0" y="310" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">MessageTemplate</text>
+<line x1="704" x2="968" y1="324" y2="324" stroke="#8a939c"/>
+<text x="720" y="346" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">+ buildFor(Recipient):</text>
+<text x="720" y="364" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">String</text>
+</g><g data-node-id="MailConfig"><title>MailConfig</title>
+<rect x="32" y="432" width="264" height="98" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="164.0" y="452" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#424b55">«record»</text>
+<text x="164.0" y="478" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">MailConfig</text>
+<line x1="32" x2="296" y1="492" y2="492" stroke="#8a939c"/>
+<text x="48" y="514" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">+ toString(): String</text>
+</g><g data-node-id="SendResult"><title>SendResult</title>
+<rect x="368" y="432" width="264" height="60" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="500.0" y="452" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#424b55">«record»</text>
+<text x="500.0" y="478" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">SendResult</text>
+</g><g data-node-id="Recipient"><title>Recipient</title>
+<rect x="704" y="432" width="264" height="60" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="836.0" y="452" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#424b55">«record»</text>
+<text x="836.0" y="478" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">Recipient</text>
+</g><text x="32" y="572" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Один sender/template можно передать нескольким сервисам. Factory также создаёт MailConfig.</text><text x="32" y="591" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Стрелки: навигация (сплошная), зависимость (пунктир), наследование (полый треугольник).</text><text x="32" y="610" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Числа — кратности. Разрыв линии на пересечении означает отсутствие соединения.</text></svg>

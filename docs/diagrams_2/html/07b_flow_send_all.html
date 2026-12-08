@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Цикл отправки и отказ аутентификации</title><style>
+*{box-sizing:border-box} body{margin:0;padding:16px;background:white;color:#111;font-family:Arial,sans-serif}main{max-width:720px;margin:auto;min-width:0}.diagram-container{width:100%;overflow-x:auto}svg{display:block;width:100%;min-width:720px}@page{size:A4 portrait;margin:20mm 10mm 20mm 30mm}@media print{body{padding:0}.diagram-container{overflow:visible}svg{min-width:0;width:170mm;height:auto}}
+</style></head><body><main><div class="diagram-container"><svg xmlns="http://www.w3.org/2000/svg" width="170mm" height="208.722mm" viewBox="0 0 720 884" role="img" aria-labelledby="07b_flow_send_all-title 07b_flow_send_all-desc"><title id="07b_flow_send_all-title">Цикл отправки и отказ аутентификации</title><desc id="07b_flow_send_all-desc">Цикл отправки и отказ аутентификации</desc><defs>
+<marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0,0 10,4 0,8" fill="#424b55"/></marker>
+<marker id="open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M 0 0 L 10 4 L 0 8" fill="none" stroke="#424b55" stroke-width="1.2"/></marker>
+<marker id="triangle" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto"><polygon points="0,0 12,6 0,12" fill="white" stroke="#111111"/></marker>
+</defs><rect width="720" height="884" fill="white"/><text x="32" y="32" font-family="Times New Roman" font-size="26" font-weight="400" text-anchor="start" fill="#111111">Цикл отправки и отказ аутентификации</text><path d="M 224.0 152 L 224.0 180.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M 224.0 244.0 L 224.0 272" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="230.0" y="247.0" width="30.75" height="20" fill="white"/><text x="236.0" y="263.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#174a70">ДА</text><path d="M 400.0 212.0 L 414.0 212.0 Q 420 212.0 420.0 206.0 L 420.0 212.0 Q 420 206.0 426.0 206.0 L 480 206.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="420.125" y="181.0" width="39.75" height="20" fill="white"/><text x="440.0" y="197.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#174a70">НЕТ</text><path d="M 224.0 336 L 224.0 464" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M 400 304.0 L 412.0 304.0 Q 420 304.0 420.0 312.0 L 420.0 346.0 Q 420 354.0 428.0 354.0 L 480 354.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="411.251953125" y="301.0" width="57.49609375" height="20" fill="white"/><text x="440.0" y="317.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#174a70">ОТКАЗ</text><path d="M 224.0 528 L 224.0 556" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M 224.0 620 L 224.0 648" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M 48 674.0 L 36.0 674.0 Q 28 674.0 28.0 666.0 L 28.0 220.0 Q 28 212.0 36.0 212.0 L 48.0 212.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><g data-node-id="init"><title>results = []; i = 0</title>
+<rect x="48" y="100" width="352" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="131.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">results = []; i = 0</text>
+</g><g data-node-id="next"><title>A: есть адресат?</title>
+<polygon points="224.0,180 400,212.0 224.0,244 48,212.0" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="217.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">A: есть адресат?</text>
+</g><g data-node-id="return"><title>Вернуть results</title>
+<rect x="480" y="180" width="208" height="52" rx="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="584.0" y="211.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">Вернуть results</text>
+</g><g data-node-id="one"><title>sendOne(recipients[i])
+См. лист 07c</title>
+<rect x="48" y="272" width="352" height="64" rx="6" fill="#edf3f7" stroke="#174a70" stroke-width="1.5"/>
+<line x1="58" x2="58" y1="272" y2="336" stroke="#174a70"/>
+<line x1="390" x2="390" y1="272" y2="336" stroke="#174a70"/>
+<text x="224.0" y="299.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">sendOne(recipients[i])</text>
+<text x="224.0" y="319.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">См. лист 07c</text>
+</g><g data-node-id="auth"><title>Отказ аутентификации:
+добавить ошибки для текущего
+и оставшихся; вызвать listener;
+вернуть results</title>
+<rect x="480" y="272" width="208" height="164" rx="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="584.0" y="299.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">Отказ</text>
+<text x="584.0" y="319.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">аутентификации:</text>
+<text x="584.0" y="339.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">добавить ошибки для</text>
+<text x="584.0" y="359.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">текущего</text>
+<text x="584.0" y="379.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">и оставшихся;</text>
+<text x="584.0" y="399.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">вызвать listener;</text>
+<text x="584.0" y="419.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">вернуть results</text>
+</g><g data-node-id="result"><title>Добавить SendResult в results;
+вызвать listener.accept(result)</title>
+<rect x="48" y="464" width="352" height="64" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="491.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">Добавить SendResult в results;</text>
+<text x="224.0" y="511.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">вызвать listener.accept(result)</text>
+</g><g data-node-id="delay"><title>Если есть следующий получатель,
+выполнить pause() на 2000 мс</title>
+<rect x="48" y="556" width="352" height="64" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="583.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">Если есть следующий получатель,</text>
+<text x="224.0" y="603.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">выполнить pause() на 2000 мс</text>
+</g><g data-node-id="inc"><title>i = i + 1; перейти к проверке A</title>
+<rect x="48" y="648" width="352" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="679.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">i = i + 1; перейти к проверке A</text>
+</g><text x="32" y="742" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">A: i &lt; recipients.size(). AuthenticationFailedException завершает цикл через</text><text x="32" y="761" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">failRemaining.</text><text x="32" y="780" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">failRemaining начинает с results.size(): текущий адресат с отказом также</text><text x="32" y="799" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">получает результат ошибки.</text><text x="32" y="818" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Обычная ошибка не завершает цикл. InterruptedException восстанавливает флаг;</text><text x="32" y="837" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">отмены цикла нет.</text></svg></div></main></body></html>

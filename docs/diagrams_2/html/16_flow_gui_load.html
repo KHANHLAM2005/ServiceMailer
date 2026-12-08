@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Загрузка списка в таблицу GUI</title><style>
+*{box-sizing:border-box} body{margin:0;padding:16px;background:white;color:#111;font-family:Arial,sans-serif}main{max-width:720px;margin:auto;min-width:0}.diagram-container{width:100%;overflow-x:auto}svg{display:block;width:100%;min-width:720px}@page{size:A4 portrait;margin:20mm 10mm 20mm 30mm}@media print{body{padding:0}.diagram-container{overflow:visible}svg{min-width:0;width:170mm;height:auto}}
+</style></head><body><main><div class="diagram-container"><svg xmlns="http://www.w3.org/2000/svg" width="170mm" height="168.111mm" viewBox="0 0 720 712" role="img" aria-labelledby="16_flow_gui_load-title 16_flow_gui_load-desc"><title id="16_flow_gui_load-title">Загрузка списка в таблицу GUI</title><desc id="16_flow_gui_load-desc">Загрузка списка в таблицу GUI</desc><defs>
+<marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0,0 10,4 0,8" fill="#424b55"/></marker>
+<marker id="open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M 0 0 L 10 4 L 0 8" fill="none" stroke="#424b55" stroke-width="1.2"/></marker>
+<marker id="triangle" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto"><polygon points="0,0 12,6 0,12" fill="white" stroke="#111111"/></marker>
+</defs><rect width="720" height="712" fill="white"/><text x="32" y="32" font-family="Times New Roman" font-size="26" font-weight="400" text-anchor="start" fill="#111111">Загрузка списка в таблицу GUI</text><path d="M 224.0 152 L 224.0 180.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M 224.0 236.0 L 224.0 312" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="230.0" y="263.0" width="30.75" height="20" fill="white"/><text x="236.0" y="279.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#174a70">ДА</text><path d="M 400.0 208.0 L 412.0 208.0 Q 420 208.0 420.0 216.0 L 420.0 224.0 Q 420 232.0 428.0 232.0 L 480 232.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="420.125" y="192.0" width="39.75" height="20" fill="white"/><text x="440.0" y="208.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#174a70">НЕТ</text><path d="M 224.0 376 L 224.0 404" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><path d="M 224.0 488 L 224.0 516" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#arrow)"/><g data-node-id="click"><title>Нажата «Загрузить получателей»</title>
+<rect x="48" y="100" width="352" height="52" rx="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="131.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">Нажата «Загрузить получателей»</text>
+</g><g data-node-id="read"><title>CSV прочитан?</title>
+<polygon points="224.0,180 400,208.0 224.0,236 48,208.0" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="213.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">CSV прочитан?</text>
+</g><g data-node-id="error"><title>Очистить rows; показать
+ошибку чтения файла
+и её причину</title>
+<rect x="480" y="180" width="208" height="104" rx="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="584.0" y="207.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">Очистить rows;</text>
+<text x="584.0" y="227.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">показать</text>
+<text x="584.0" y="247.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">ошибку чтения файла</text>
+<text x="584.0" y="267.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">и её причину</text>
+</g><g data-node-id="map"><title>recipients.stream()
+.map(RecipientRow::new).toList()</title>
+<rect x="48" y="312" width="352" height="64" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="339.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">recipients.stream()</text>
+<text x="224.0" y="359.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">.map(RecipientRow::new).toList()</text>
+</g><g data-node-id="set"><title>rows.setAll(...);
+показать число корректных строк и ошибок</title>
+<rect x="48" y="404" width="352" height="84" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="431.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">rows.setAll(...);</text>
+<text x="224.0" y="451.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">показать число корректных строк и</text>
+<text x="224.0" y="471.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">ошибок</text>
+</g><g data-node-id="end"><title>Таблица обновлена</title>
+<rect x="48" y="516" width="352" height="52" rx="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="547.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">Таблица обновлена</text>
+</g><text x="32" y="610" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">CSV читает RecipientReader.read(path). Ошибки строк не мешают загрузке</text><text x="32" y="629" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">корректных адресатов.</text><text x="32" y="648" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">onLoad перехватывает IOException и выводит FileErrors.describe(e).</text><text x="32" y="667" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">InvalidPathException не перехватывается.</text></svg></div></main></body></html>

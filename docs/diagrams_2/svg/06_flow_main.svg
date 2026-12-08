@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="170mm" height="197.389mm" viewBox="0 0 720 836" role="img" aria-labelledby="06_flow_main-title 06_flow_main-desc" id="d-06_flow_main-root"><title id="06_flow_main-title">Выбор режима запуска</title><desc id="06_flow_main-desc">Выбор режима запуска</desc><defs>
+      <style>#d-06_flow_main-root { color: #111; font-family: Arial,sans-serif; }
+      #d-06_flow_main-root .diagram-container { width:100%;overflow-x:auto }
+      @media print {
+#d-06_flow_main-root .diagram-container { overflow:visible }
+}</style>
+<marker id="d-06_flow_main-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0,0 10,4 0,8" fill="#424b55"/></marker>
+<marker id="d-06_flow_main-open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M 0 0 L 10 4 L 0 8" fill="none" stroke="#424b55" stroke-width="1.2"/></marker>
+<marker id="d-06_flow_main-triangle" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto"><polygon points="0,0 12,6 0,12" fill="white" stroke="#111111"/></marker>
+</defs><rect width="720" height="836" fill="white"/><text x="32" y="32" font-family="Times New Roman" font-size="26" font-weight="400" text-anchor="start" fill="#111111">Выбор режима запуска</text><path d="M 224.0 152 L 224.0 180" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#d-06_flow_main-arrow)"/><path d="M 224.0 284 L 224.0 312.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#d-06_flow_main-arrow)"/><path d="M 224.0 368.0 L 224.0 424.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#d-06_flow_main-arrow)"/><rect x="230.0" y="385.0" width="39.75" height="20" fill="white"/><text x="236.0" y="401.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#174a70">НЕТ</text><path d="M 400.0 340.0 L 412.0 340.0 Q 420 340.0 420.0 348.0 L 420.0 346.0 Q 420 354.0 428.0 354.0 L 480 354.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#d-06_flow_main-arrow)"/><rect x="424.625" y="319.0" width="30.75" height="20" fill="white"/><text x="440.0" y="335.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#174a70">ДА</text><path d="M 224.0 480.0 L 224.0 516" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#d-06_flow_main-arrow)"/><rect x="230.0" y="487.0" width="39.75" height="20" fill="white"/><text x="236.0" y="503.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#174a70">НЕТ</text><path d="M 400.0 452.0 L 416.0 452.0 Q 420 452.0 420.0 456.0 L 420.0 452.0 Q 420 456.0 424.0 456.0 L 480 456.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#d-06_flow_main-arrow)"/><rect x="424.625" y="426.0" width="30.75" height="20" fill="white"/><text x="440.0" y="442.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#174a70">ДА</text><path d="M 224.0 580 L 224.0 608" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#d-06_flow_main-arrow)"/><path d="M 688 354.0 L 700.0 354.0 Q 708 354.0 708.0 362.0 L 708.0 642.0 Q 708 650.0 700.0 650.0 L 400 650.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#d-06_flow_main-arrow)"/><path d="M 688 456.0 L 696.0 456.0 Q 704 456.0 704.0 464.0 L 704.0 622.0 Q 704 630.0 696.0 630.0 L 400 630.0" fill="none" stroke="#424b55" stroke-width="1.5" marker-end="url(#d-06_flow_main-arrow)"/><g data-node-id="start"><title>Main.main(args)</title>
+<rect x="48" y="100" width="352" height="52" rx="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="131.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">Main.main(args)</text>
+</g><g data-node-id="mode"><title>Вывести сообщение старта; log INFO;
+выбрать первый аргумент или пустую строку</title>
+<rect x="48" y="180" width="352" height="104" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="207.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">Вывести сообщение старта; log</text>
+<text x="224.0" y="227.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">INFO;</text>
+<text x="224.0" y="247.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">выбрать первый аргумент или</text>
+<text x="224.0" y="267.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">пустую строку</text>
+</g><g data-node-id="init"><title>mode = --init?</title>
+<polygon points="224.0,312 400,340.0 224.0,368 48,340.0" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="345.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">mode = --init?</text>
+</g><g data-node-id="setup"><title>runSetup()
+Настройка credentials</title>
+<rect x="480" y="312" width="208" height="84" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="490" x2="490" y1="312" y2="396" stroke="#111111"/>
+<line x1="678" x2="678" y1="312" y2="396" stroke="#111111"/>
+<text x="584.0" y="339.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">runSetup()</text>
+<text x="584.0" y="359.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">Настройка</text>
+<text x="584.0" y="379.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">credentials</text>
+</g><g data-node-id="gui"><title>mode = --gui?</title>
+<polygon points="224.0,424 400,452.0 224.0,480 48,452.0" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="457.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">mode = --gui?</text>
+</g><g data-node-id="open"><title>Открыть JavaFX
+через GuiLauncher</title>
+<rect x="480" y="424" width="208" height="64" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<line x1="490" x2="490" y1="424" y2="488" stroke="#111111"/>
+<line x1="678" x2="678" y1="424" y2="488" stroke="#111111"/>
+<text x="584.0" y="451.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">Открыть JavaFX</text>
+<text x="584.0" y="471.0" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#111111">через GuiLauncher</text>
+</g><g data-node-id="console"><title>runMailing()
+Консольная рассылка</title>
+<rect x="48" y="516" width="352" height="64" rx="6" fill="#edf3f7" stroke="#174a70" stroke-width="1.5"/>
+<line x1="58" x2="58" y1="516" y2="580" stroke="#174a70"/>
+<line x1="390" x2="390" y1="516" y2="580" stroke="#174a70"/>
+<text x="224.0" y="543.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">runMailing()</text>
+<text x="224.0" y="563.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">Консольная рассылка</text>
+</g><g data-node-id="end"><title>Возврат из выбранного режима</title>
+<rect x="48" y="608" width="352" height="84" rx="20" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<text x="224.0" y="655.0" font-family="Arial" font-size="16" font-weight="400" text-anchor="middle" fill="#111111">Возврат из выбранного режима</text>
+</g><text x="32" y="734" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">На двух проверках вниз идёт ветвь НЕТ. Неизвестный аргумент также выбирает</text><text x="32" y="753" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">console.</text><text x="32" y="772" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">RuntimeException из выбранного режима: сообщение «Непредвиденная ошибка», log</text><text x="32" y="791" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">ERROR и завершение Main.</text></svg>

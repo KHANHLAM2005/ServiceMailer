@@ -1,0 +1,35 @@
+digraph Flow {
+  graph [fontname="DejaVu Sans", fontsize=18, labelloc=t, label=<<B>Схема алгоритма настройки учётных данных (runSetup, параметр --init)</B><BR/> >, rankdir=TB, nodesep=0.5, ranksep=0.4, splines=ortho, pad=0.4, bgcolor="white", forcelabels=true];
+  node [fontname="DejaVu Sans", fontsize=11, width=2.6, height=0.55, margin="0.15,0.06"];
+  edge [fontname="DejaVu Sans", fontsize=10, arrowsize=0.7, color="#333333", penwidth=1.2];
+  start [shape=box, fillcolor="#EDEDED", color="#333333", style="rounded,filled", penwidth=1.6, label=<Начало>, group=main];
+  input [shape=parallelogram, fillcolor="#E3EEFA", color="#3A6EA8", style=filled, margin="0.02,0.04", label=<Ввод: email отправителя, пароль приложения,<BR/>мастер-пароль, повтор мастер-пароля>, group=main];
+  v_email [shape=diamond, fillcolor="#FFF6D6", color="#8A6D1E", style=filled, margin="0.05,0.05", label=<Email<BR/>корректен?>, group=main];
+  v_pass [shape=diamond, fillcolor="#FFF6D6", color="#8A6D1E", style=filled, margin="0.05,0.05", label=<Пароль<BR/>приложения<BR/>не пустой?>, group=main];
+  v_len [shape=diamond, fillcolor="#FFF6D6", color="#8A6D1E", style=filled, margin="0.05,0.05", label=<Длина<BR/>мастер-пароля<BR/>≥ 8?>, group=main];
+  v_eq [shape=diamond, fillcolor="#FFF6D6", color="#8A6D1E", style=filled, margin="0.05,0.05", label=<Мастер-пароли<BR/>совпадают?>, group=main];
+  err [shape=parallelogram, fillcolor="#FBE6EE", color="#B0507A", style=filled, margin="0.02,0.04", label=<Вывод: «Ошибка: …» и запись<BR/>в журнал «Настройка отклонена»>];
+  salt [shape=box, fillcolor="#FFFFFF", color="#333333", style=filled, label=<Сгенерировать соль (16 байт)<BR/>и вектор IV (12 байт)>, group=main];
+  key [shape=box, fillcolor="#FFFFFF", color="#333333", style=filled, label=<Получить ключ из мастер-пароля:<BR/>PBKDF2WithHmacSHA256, 600 000 итераций>, group=main];
+  enc [shape=box, fillcolor="#FFFFFF", color="#333333", style=filled, label=<Зашифровать строку «email + разделитель + пароль»<BR/>алгоритмом AES-256-GCM>, group=main];
+  save [shape=parallelogram, fillcolor="#E3EEFA", color="#3A6EA8", style=filled, margin="0.02,0.04", label=<Записать Base64(соль | IV | шифртекст)<BR/>в файл config/credentials.enc>, group=main];
+  done [shape=parallelogram, fillcolor="#E3EEFA", color="#3A6EA8", style=filled, margin="0.02,0.04", label=<Вывод: «Данные сохранены»>, group=main];
+  end [shape=box, fillcolor="#EDEDED", color="#333333", style="rounded,filled", penwidth=1.6, label=<Конец>, group=main];
+  { rank=max; end; }
+  start -> input [];
+  input -> v_email [];
+  v_email -> v_pass [xlabel=<<FONT COLOR="#2E7D32"><B>да</B></FONT>>];
+  v_email -> err [xlabel=<<FONT COLOR="#B0507A"><B>нет</B></FONT>>];
+  v_pass -> v_len [xlabel=<<FONT COLOR="#2E7D32"><B>да</B></FONT>>];
+  v_pass -> err [xlabel=<<FONT COLOR="#B0507A"><B>нет</B></FONT>>];
+  v_len -> v_eq [xlabel=<<FONT COLOR="#2E7D32"><B>да</B></FONT>>];
+  v_len -> err [xlabel=<<FONT COLOR="#B0507A"><B>нет</B></FONT>>];
+  v_eq -> salt [xlabel=<<FONT COLOR="#2E7D32"><B>да</B></FONT>>];
+  v_eq -> err [xlabel=<<FONT COLOR="#B0507A"><B>нет</B></FONT>>];
+  salt -> key [];
+  key -> enc [];
+  enc -> save [];
+  save -> done [];
+  done -> end [];
+  err -> end [];
+}

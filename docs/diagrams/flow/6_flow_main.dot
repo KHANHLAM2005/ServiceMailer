@@ -1,0 +1,33 @@
+digraph Flow {
+  graph [fontname="DejaVu Sans", fontsize=18, labelloc=t, label=<<B>Схема алгоритма работы приложения (метод Main.main)</B><BR/> >, rankdir=TB, nodesep=0.5, ranksep=0.4, splines=ortho, pad=0.4, bgcolor="white", forcelabels=true];
+  node [fontname="DejaVu Sans", fontsize=11, width=2.6, height=0.55, margin="0.15,0.06"];
+  edge [fontname="DejaVu Sans", fontsize=10, arrowsize=0.7, color="#333333", penwidth=1.2];
+  start [shape=box, fillcolor="#EDEDED", color="#333333", style="rounded,filled", penwidth=1.6, label=<Начало>, group=main];
+  args [shape=parallelogram, fillcolor="#E3EEFA", color="#3A6EA8", style=filled, margin="0.02,0.04", label=<Аргументы командной строки args>, group=main];
+  log [shape=box, fillcolor="#FFFFFF", color="#333333", style=filled, label=<Запись в журнал<BR/>«Программа запущена»>, group=main];
+  mode [shape=box, fillcolor="#FFFFFF", color="#333333", style=filled, label=<mode = args[0] или пустая строка>, group=main];
+  is_init [shape=diamond, fillcolor="#FFF6D6", color="#8A6D1E", style=filled, margin="0.05,0.05", label=<mode =<BR/>«--init»?>, group=main];
+  is_gui [shape=diamond, fillcolor="#FFF6D6", color="#8A6D1E", style=filled, margin="0.05,0.05", label=<mode =<BR/>«--gui»?>, group=main];
+  setup [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#3C8D50" BGCOLOR="#E6F4EA"><TR><TD WIDTH="8"></TD><TD>Настройка учётных данных<BR/>runSetup()</TD><TD WIDTH="8"></TD></TR></TABLE>>];
+  gui [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#3C8D50" BGCOLOR="#E6F4EA"><TR><TD WIDTH="8"></TD><TD>Запуск графического интерфейса<BR/>GuiLauncher.main()</TD><TD WIDTH="8"></TD></TR></TABLE>>];
+  mail [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#3C8D50" BGCOLOR="#E6F4EA"><TR><TD WIDTH="8"></TD><TD>Рассылка в консоли<BR/>runMailing()</TD><TD WIDTH="8"></TD></TR></TABLE>>, group=main];
+  rt [shape=diamond, fillcolor="#FFF6D6", color="#8A6D1E", style=filled, margin="0.05,0.05", label=<Возникло<BR/>непредвиденное<BR/>исключение?>, group=main];
+  rt_msg [shape=parallelogram, fillcolor="#FBE6EE", color="#B0507A", style=filled, margin="0.02,0.04", label=<Вывод и запись в журнал<BR/>«Непредвиденная ошибка»>];
+  end [shape=box, fillcolor="#EDEDED", color="#333333", style="rounded,filled", penwidth=1.6, label=<Конец>, group=main];
+  { rank=max; end; }
+  start -> args [];
+  args -> log [];
+  log -> mode [];
+  mode -> is_init [];
+  is_init -> setup [xlabel=<<FONT COLOR="#2E7D32"><B>да</B></FONT>>];
+  is_init -> is_gui [xlabel=<<FONT COLOR="#B0507A"><B>нет</B></FONT>>];
+  is_gui -> gui [xlabel=<<FONT COLOR="#2E7D32"><B>да</B></FONT>>];
+  is_gui -> mail [xlabel=<<FONT COLOR="#B0507A"><B>нет</B></FONT>>];
+  setup -> rt [];
+  gui -> rt [];
+  mail -> rt [];
+  rt -> rt_msg [xlabel=<<FONT COLOR="#2E7D32"><B>да</B></FONT>>];
+  rt -> end [xlabel=<<FONT COLOR="#B0507A"><B>нет</B></FONT>>];
+  rt_msg -> end [];
+  { rank=same; setup; gui; mail; }
+}

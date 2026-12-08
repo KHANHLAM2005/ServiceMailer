@@ -16,11 +16,13 @@ import java.util.function.Consumer;
 
 
 /**
- * Выполняет рассылку писем списку получателей.
+ * Выполняет последовательную рассылку персонализированных писем.
  * <p>
- * Между письмами делается пауза, чтобы почтовый сервер не посчитал
- * рассылку спамом (ограничение на массовую рассылку).
- * Ошибка отправки одному получателю не останавливает рассылку.
+ * Для каждого получателя формируется отдельное сообщение.
+ * Между отправками предусмотрена пауза. Обычная ошибка отправки
+ * сохраняется в результате и не останавливает обработку списка.
+ * При ошибке SMTP-аутентификации рассылка прекращается,
+ * а текущий и оставшиеся получатели отмечаются как неотправленные.
  *
  * @author Ле Хань Лам
  */
@@ -30,7 +32,7 @@ public class MailingService {
     private final String subject;
     private static final long DELAY_BETWEEN_MAIL_MS = 2000;
     private static final Logger LOGGER = LogManager.getLogger(MailingService.class);
-    private static final String SMTP_HOST = "smtp.gmail.com";
+    private static final String SMTP_HOST = "smtp.yandex.com";
     private static final int SMTP_PORT = 465;
     private static final String SUBJECT = "Плановые технические работы";
     private static final String AUTH_ERROR = "неверный логин или пароль приложения";
@@ -49,7 +51,7 @@ public class MailingService {
     }
 
     /**
-     * Создаёт сервис рассылки через почтовый сервер Gmail.
+     * Создаёт сервис рассылки через SMTP-сервер Yandex.
      *
      * @param credentials учётные данные почтового ящика
      * @param messageFile файл с текстом письма

@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Классы защиты учётных данных</title><style>
+*{box-sizing:border-box} body{margin:0;padding:16px;background:white;color:#111;font-family:Arial,sans-serif}main{max-width:1000px;margin:auto;min-width:0}.diagram-container{width:100%;overflow-x:auto}svg{display:block;width:100%;min-width:1000px}@page{size:A4 landscape;margin:20mm 10mm 20mm 30mm}@media print{body{padding:0}.diagram-container{overflow:visible}svg{min-width:0;width:250mm;height:auto}}
+</style></head><body><main><div class="diagram-container"><svg xmlns="http://www.w3.org/2000/svg" width="250mm" height="138.000mm" viewBox="0 0 1000 552" role="img" aria-labelledby="01d_class_crypto-title 01d_class_crypto-desc"><title id="01d_class_crypto-title">Классы защиты учётных данных</title><desc id="01d_class_crypto-desc">Поля и явно объявленные операции</desc><defs>
+<marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0,0 10,4 0,8" fill="#424b55"/></marker>
+<marker id="open" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M 0 0 L 10 4 L 0 8" fill="none" stroke="#424b55" stroke-width="1.2"/></marker>
+<marker id="triangle" markerWidth="13" markerHeight="12" refX="12" refY="6" orient="auto"><polygon points="0,0 12,6 0,12" fill="white" stroke="#111111"/></marker>
+</defs><rect width="1000" height="552" fill="white"/><text x="32" y="32" font-family="Times New Roman" font-size="26" font-weight="400" text-anchor="start" fill="#111111">Классы защиты учётных данных</text><text x="32" y="64" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Поля и явно объявленные операции</text><g data-node-id="CredentialStore"><title>CredentialStore</title>
+<rect x="32" y="112" width="448" height="192" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="256.0" y="142" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">CredentialStore</text>
+<line x1="32" x2="480" y1="156" y2="156" stroke="#8a939c"/>
+<text x="48" y="178" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- SEPARATOR: String</text>
+<text x="48" y="196" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">- path: Path</text>
+<line x1="32" x2="480" y1="212" y2="212" stroke="#8a939c"/>
+<text x="48" y="234" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">+ CredentialStore(Path)</text>
+<text x="48" y="252" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">+ exists(): boolean</text>
+<text x="48" y="270" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">+ save(Credentials, String): void</text>
+<text x="48" y="288" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">+ load(String): Credentials</text>
+</g><g data-node-id="CryptoService"><title>CryptoService</title>
+<rect x="520" y="112" width="448" height="334" rx="6" fill="white" stroke="#111111" stroke-width="1.5"/>
+<text x="744.0" y="132" font-family="Arial" font-size="14" font-weight="400" text-anchor="middle" fill="#424b55">«utility»</text>
+<text x="744.0" y="158" font-family="Arial" font-size="18" font-weight="600" text-anchor="middle" fill="#111111">CryptoService</text>
+<line x1="520" x2="968" y1="172" y2="172" stroke="#8a939c"/>
+<text x="536" y="194" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- KEY_ALGORITHM: String</text>
+<text x="536" y="212" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- CIPHER_ALGORITHM: String</text>
+<text x="536" y="230" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- SALT_LENGTH: int</text>
+<text x="536" y="248" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- IV_LENGTH: int</text>
+<text x="536" y="266" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- TAG_LENGTH_BITS: int</text>
+<text x="536" y="284" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- ITERATION: int</text>
+<text x="536" y="302" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- KEY_LENGTH_BITS: int</text>
+<text x="536" y="320" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- RANDOM: SecureRandom</text>
+<line x1="520" x2="968" y1="336" y2="336" stroke="#8a939c"/>
+<text x="536" y="358" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111">- CryptoService()</text>
+<text x="536" y="376" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">+ encrypt(String, String): String</text>
+<text x="536" y="394" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">+ decrypt(String, String): String</text>
+<text x="536" y="412" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- deriveKey(String, byte[]): SecretKey</text>
+<text x="536" y="430" font-family="Courier New" font-size="14" font-weight="400" text-anchor="start" fill="#111111" text-decoration="underline">- randomBytes(int): byte[]</text>
+</g><text x="32" y="488" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Приведены все явно объявленные поля и операции этих классов, включая параметры GCM.</text><text x="32" y="507" font-family="Arial" font-size="14" font-weight="400" text-anchor="start" fill="#424b55">Подчёркнуто: static. Знаки + / −: public / private. Неявные члены Java не перечислены.</text></svg></div></main></body></html>
