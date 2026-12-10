@@ -60,7 +60,7 @@ class RecipientReaderTest {
 
         assertEquals(2, result.recipients().size());
         assertTrue(result.errors().isEmpty());
-        assertEquals(new Recipient("server.sut@yandex.com", "Лам"), result.recipients().getFirst());
+        assertEquals(new Recipient("server.sut@yandex.com", "Лам"), result.recipients().get(0));
     }
 
     /**
@@ -81,7 +81,7 @@ class RecipientReaderTest {
         ReadResult result = reader.read(file);
         assertEquals(1, result.recipients().size());
         assertEquals(3, result.errors().size());
-        assertTrue(result.errors().getFirst().startsWith("Строка 3"));
+        assertTrue(result.errors().get(0).startsWith("Строка 3"));
     }
 
     /**
@@ -101,7 +101,7 @@ class RecipientReaderTest {
 
         assertEquals(1, result.recipients().size());
         assertEquals(1, result.errors().size());
-        assertTrue(result.errors().getFirst().contains("повторный адрес"));
+        assertTrue(result.errors().get(0).contains("повторный адрес"));
 
     }
 

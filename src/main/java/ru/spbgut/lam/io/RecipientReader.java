@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.Locale;
 
 /**
  * Читает список получателей из CSV-файла.
@@ -25,15 +26,38 @@ import java.util.Set;
  * @author Ле Хань Лам
  */
 public class RecipientReader {
+    /**
+     * Необязательный заголовок первой строки файла получателей.
+     */
     private static final String HEADER = "email;name";
+    /**
+     * Разделитель адреса электронной почты и имени получателя.
+     */
     private static final String SEPARATOR = ";";
+    /**
+     * Журнал событий чтения и обработки файла получателей.
+     */
     private static final Logger LOGGER = LogManager.getLogger(RecipientReader.class);
 
     /**
-     * Читает файл и разделяет строки на корректных получателей и ошибки.
+     * Создаёт объект для чтения и проверки списка получателей.
+     */
+    public RecipientReader() {
+    }
+
+    /**
+     * Читает файл получателей в кодировке UTF-8 и формирует результат проверки.
+     * <p>
+     * Пустые строки пропускаются. Заголовок {@code email;name} пропускается,
+     * если находится в первой строке файла; регистр букв заголовка не учитывается.
+     * <p>
+     * Корректные получатели добавляются в результат. Некорректные строки
+     * и повторные адреса записываются в список ошибок с номерами строк,
+     * при этом обработка остальных строк продолжается.
      *
-     * @param path путь к CSV-файлу с получателями
-     * @return результат чтения: корректные получатели и сообщения об ошибках
+     * @param path путь к файлу со строками вида {@code email;имя}
+     * @return результат чтения, содержащий список корректных получателей
+     *         и сообщения об обнаруженных ошибках
      * @throws IOException если файл не удалось прочитать
      */
     public ReadResult read(Path path) throws IOException {
@@ -54,7 +78,7 @@ public class RecipientReader {
             }
             try {
                 Recipient recipient = parseLine(line);
-                if (usedEmails.add(recipient.email().toLowerCase())) {
+                if (usedEmails.add(recipient.email().toLowerCase(Locale.ROOT))) {
                     recipients.add(recipient);
                     LOGGER.debug("Строка {}: добавлен получатель {}", lineNumber, recipient.email());
                 } else {

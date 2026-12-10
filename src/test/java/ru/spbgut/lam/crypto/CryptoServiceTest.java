@@ -2,7 +2,6 @@ package ru.spbgut.lam.crypto;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
 
 import javax.crypto.AEADBadTagException;
 import java.security.GeneralSecurityException;
@@ -91,7 +90,7 @@ class CryptoServiceTest {
     @Test
     @DisplayName("Данные в неверном формате вызывают ошибку")
     void invalidFormatThrowsException() throws GeneralSecurityException {
-        assertThrows(GeneralSecurityException.class, ()-> CryptoService.decrypt("это не Base64!", MASTER_PASSWORD));
+        assertThrows(GeneralSecurityException.class, () -> CryptoService.decrypt("это не Base64!", MASTER_PASSWORD));
     }
 
 }

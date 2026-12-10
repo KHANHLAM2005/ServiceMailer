@@ -20,7 +20,9 @@ public final class FileErrors {
      * Формирует понятное пользователю описание ошибки чтения файла.
      *
      * @param e исключение, возникшее при чтении файла
-     * @return текст ошибки для вывода пользователю
+     * @return текст ошибки для вывода пользователю или {@code null},
+     *         если для данного исключения нет специального описания
+     *         и его сообщение отсутствует
      */
     public static String describe(Exception e) {
         if (e instanceof NoSuchFileException) {

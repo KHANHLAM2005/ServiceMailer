@@ -28,6 +28,7 @@ import ru.spbgut.lam.model.SendResult;
 import javax.crypto.AEADBadTagException;
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.security.GeneralSecurityException;
 import java.util.List;
@@ -38,19 +39,61 @@ import java.util.List;
  * @author Ле Хань Лам
  */
 public class MailerApp extends Application {
+    /**
+     * Заголовок главного окна приложения.
+     */
     private static final String TITLE = "ServiceMailer";
+    /**
+     * Начальная ширина главного окна.
+     */
     private static final double WIDTH = 800;
+    /**
+     * Начальная высота главного окна.
+     */
     private static final double HEIGHT = 600;
+    /**
+     * Поле ввода пути к файлу со списком получателей.
+     */
     private final TextField recipientsField = new TextField("data/recipients.csv");
+    /**
+     * Поле ввода пути к файлу с основным текстом письма.
+     */
     private final TextField messageField = new TextField("data/message.txt");
+    /**
+     * Поле скрытого ввода мастер-пароля для расшифрования учётных данных.
+     */
     private final PasswordField masterPasswordField = new PasswordField();
+    /**
+     * Метка для сообщений о состоянии приложения и возникших ошибках.
+     */
     private final Label statusLabel = new Label("Выберите файлы и введите мастер-пароль");
+    /**
+     * Главное окно приложения, переданное платформой JavaFX.
+     */
     private Stage stage;
+    /**
+     * Наблюдаемый список строк таблицы с получателями и статусами отправки.
+     */
     private final ObservableList<RecipientRow> rows = FXCollections.observableArrayList();
+    /**
+     * Кнопка загрузки получателей из выбранного файла.
+     */
     private final Button loadButton = new Button("Загрузить получателей");
+    /**
+     * Кнопка запуска рассылки загруженным получателям.
+     */
     private final Button sendButton = new Button("Отправить");
+    /**
+     * Индикатор прогресса обработки получателей во время рассылки.
+     */
     private final ProgressBar progressBar = new ProgressBar(0);
 
+    /**
+     * Создаёт экземпляр графического приложения ServiceMailer.
+     * Публичный конструктор без параметров используется платформой JavaFX.
+     */
+    public MailerApp() {
+    }
     /**
      * Создаёт и показывает главное окно приложения.
      *
@@ -121,11 +164,14 @@ public class MailerApp extends Application {
      * Читает файл получателей и показывает корректных получателей в таблице.
      */
     private void onLoad() {
+        progressBar.progressProperty().unbind();
+        progressBar.setProgress(0);
         try {
             ReadResult result = new RecipientReader().read(Path.of(recipientsField.getText()));
             rows.setAll(result.recipients().stream().map(RecipientRow::new).toList());
             statusLabel.setText("Корректных получателей: " + result.recipients().size() + ", ошибок: " + result.errors().size());
-        } catch (IOException e) {
+        } catch (IOException | InvalidPathException e) {
+
             rows.clear();
             statusLabel.setText("Ошибка чтения файла: " + FileErrors.describe(e));
         }
@@ -180,10 +226,15 @@ public class MailerApp extends Application {
     }
 
     /**
-     * Расшифровывает учётные данные мастер-паролем из поля ввода.
-     * После попытки поле мастер-пароля очищается.
+     * Проверяет наличие мастер-пароля и файла с учётными данными,
+     * затем расшифровывает данные отправителя.
+     * <p>
+     * После попытки чтения и расшифрования поле мастер-пароля очищается.
+     * Сообщения об ошибках отображаются в интерфейсе.
      *
-     * @return учётные данные или {@code null}, если их не удалось получить
+     * @return учётные данные отправителя или {@code null}, если мастер-пароль
+     *         не введён, файл отсутствует либо произошла ошибка чтения
+     *         или расшифрования данных
      */
     private Credentials loadCredentials() {
         if (masterPasswordField.getText().isEmpty()) {
@@ -236,6 +287,9 @@ public class MailerApp extends Application {
     private Task<List<SendResult>> createMailingTask(MailingService service, List<RecipientRow> rowsToSend) {
         List<Recipient> recipients = rowsToSend.stream().map(RecipientRow::getRecipient).toList();
         return new Task<>() {
+            /**
+             * Количество получателей, для которых получен результат обработки.
+             */
             private int processed;
 
             /**
@@ -278,6 +332,7 @@ public class MailerApp extends Application {
      * @param results результаты отправки
      */
     private void onMailingFinished(List<SendResult> results) {
+        progressBar.progressProperty().unbind();
         long sentCount = results.stream().filter(SendResult::sent).count();
         statusLabel.setText("Отправлено " + sentCount + " из " + results.size());
         setControlsDisabled(false);

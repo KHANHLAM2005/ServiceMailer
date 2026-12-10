@@ -29,16 +29,45 @@ import java.util.Scanner;
  *     <li>{@code --init} — настройка: ввод и шифрование учётных данных;</li>
  *     <li>{@code --gui} — графический интерфейс.</li>
  * </ul>
+ *
  * @author Ле Хань Лам
  */
 public class Main {
+    /**
+     * Путь к файлу со списком получателей.
+     */
     private static final String RECIPIENTS_FILE = "data/recipients.csv";
+    /**
+     * Путь к файлу с основным текстом письма.
+     */
     private static final String MESSAGE_FILE = "data/message.txt";
+    /**
+     * Путь к файлу с зашифрованными учётными данными отправителя.
+     */
     public static final String CREDENTIALS_FILE = "config/credentials.enc";
+    /**
+     * Аргумент командной строки для настройки учётных данных.
+     */
     private static final String INIT_ARGUMENT = "--init";
+    /**
+     * Аргумент командной строки для запуска графического интерфейса.
+     */
     private static final String GUI_ARGUMENT = "--gui";
+    /**
+     * Минимальная длина мастер-пароля в символах.
+     */
     private static final int MIN_MASTER_PASSWORD_LENGTH = 8;
+    /**
+     * Журнал событий консольной части приложения.
+     */
     private static final Logger LOGGER = LogManager.getLogger(Main.class);
+
+    /**
+     * Создаёт экземпляр класса точки входа приложения.
+     * Запуск приложения выполняется статическим методом {@link #main(String[])}.
+     */
+    public Main() {
+    }
 
     /**
      * Запускает приложение в одном из режимов.
@@ -108,11 +137,14 @@ public class Main {
     }
 
     /**
-     * Создаёт сервис рассылки с настройками SMTP-сервера и шаблоном письма.
+     * Создаёт сервис рассылки с настройками SMTP-сервера Yandex
+     * и шаблоном письма из файла.
      *
      * @param credentials учётные данные отправителя
      * @return готовый к работе сервис рассылки
      * @throws IOException если не удалось прочитать файл с текстом письма
+     * @throws IllegalArgumentException если текст письма пуст
+     *                                  после обработки методом {@code trim()}
      */
     private static MailingService createMailingService(Credentials credentials) throws IOException {
         return MailingService.create(credentials, Path.of(MESSAGE_FILE));
@@ -167,11 +199,12 @@ public class Main {
     }
 
     /**
-     * Выводит приглашение и считывает одну строку, введённую пользователем.
+     * Выводит приглашение и считывает одну строку из источника ввода.
      *
      * @param scanner источник ввода
-     * @param prompt  текст приглашения
-     * @return введённая строка
+     * @param prompt текст приглашения
+     * @return прочитанная строка или пустая строка,
+     *         если дальнейшие строки во входных данных отсутствуют
      */
     private static String ask(Scanner scanner, String prompt) {
         System.out.print(prompt);
@@ -225,10 +258,11 @@ public class Main {
     }
 
     /**
-     * Запрашивает мастер-пароль и расшифровывает учётные данные.
+     * Запрашивает мастер-пароль и расшифровывает учётные данные отправителя.
      *
-     * @return учётные данные или {@code null}, если файл не найден
-     * или мастер-пароль неверный
+     * @return учётные данные отправителя или {@code null}, если файл отсутствует,
+     * мастер-пароль неверен либо произошла ошибка чтения
+     * или расшифрования данных
      */
     private static Credentials loadCredentials() {
         CredentialStore store = new CredentialStore(Path.of(CREDENTIALS_FILE));

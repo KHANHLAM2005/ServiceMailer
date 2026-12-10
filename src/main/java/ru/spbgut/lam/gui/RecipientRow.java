@@ -1,30 +1,49 @@
 package ru.spbgut.lam.gui;
+
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import ru.spbgut.lam.model.Recipient;
+
 /**
- * Строка таблицы получателей: получатель и изменяемый статус отправки.
+ * Строка таблицы получателей в графическом интерфейсе.
+ * <p>
+ * Содержит данные получателя и наблюдаемое свойство статуса отправки,
+ * используемое для обновления соответствующей ячейки таблицы.
+ *
+ * @author Ле Хань Лам
  */
 public class RecipientRow {
 
+    /**
+     * Получатель, представленный данной строкой таблицы.
+     */
     private final Recipient recipient;
-    private final StringProperty status = new SimpleStringProperty("Ожидает отправки");
 
     /**
-     * Создаёт строку таблицы для получателя.
-     *
-     * @param recipient получатель
+     * Наблюдаемое свойство статуса отправки письма получателю.
+     * Изменение значения свойства обновляет статус
+     * в связанной ячейке таблицы JavaFX.
+     * Начальное значение — «Ожидает отправки».
      */
-    public RecipientRow(Recipient recipient){
+    private final StringProperty status =
+            new SimpleStringProperty("Ожидает отправки");
+
+    /**
+     * Создаёт строку таблицы для указанного получателя
+     * с начальным статусом ожидания отправки.
+     *
+     * @param recipient получатель, представленный строкой таблицы
+     */
+    public RecipientRow(Recipient recipient) {
         this.recipient = recipient;
     }
 
     /**
-     * Возвращает получателя.
+     * Возвращает получателя, представленного строкой таблицы.
      *
      * @return получатель
      */
-    public Recipient getRecipient(){
+    public Recipient getRecipient() {
         return recipient;
     }
 
@@ -33,27 +52,21 @@ public class RecipientRow {
      *
      * @return адрес электронной почты
      */
-    public String getEmail(){
+    public String getEmail() {
         return recipient.email();
     }
 
     /**
      * Возвращает имя получателя.
      *
-     * @return имя
+     * @return имя получателя
      */
-
-    public String getName(){
+    public String getName() {
         return recipient.name();
     }
 
 
-    /**
-     * Возвращает свойство статуса отправки, связанное с таблицей.
-     *
-     * @return свойство статуса
-     */
-    public StringProperty statusProperty(){
+    public StringProperty statusProperty() {
         return status;
     }
 }

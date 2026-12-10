@@ -24,13 +24,38 @@ import java.util.Base64;
  * @author Ле Хань Лам
  */
 public class CryptoService {
+    /**
+     * Алгоритм получения ключа шифрования из мастер-пароля и соли.
+     */
     private static final String KEY_ALGORITHM = "PBKDF2WithHmacSHA256";
+    /**
+     * Алгоритм шифрования AES в режиме GCM без дополнительного заполнения.
+     */
     private static final String CIPHER_ALGORITHM = "AES/GCM/NoPadding";
+    /**
+     * Длина случайной соли в байтах.
+     */
     private static final int SALT_LENGTH = 16;
+    /**
+     * Длина вектора инициализации GCM в байтах.
+     */
     private static final int IV_LENGTH = 12;
+    /**
+     * Количество итераций PBKDF2 при получении ключа из мастер-пароля.
+     */
     private static final int ITERATION = 600_000;
+    /**
+     * Длина ключа AES в битах.
+     */
     private static final int KEY_LENGTH_BITS = 32 * 8;
+    /**
+     * Длина тега аутентификации GCM в битах.
+     */
     private static final int TAG_LENGTH_BITS = 16 * 8;
+    /**
+     * Генератор криптографически стойких случайных чисел
+     * для создания соли и вектора инициализации.
+     */
     private static final SecureRandom RANDOM = new SecureRandom();
 
     /**
@@ -53,19 +78,28 @@ public class CryptoService {
     }
 
     /**
-     * Получает ключ AES из мастер-пароля и соли с помощью PBKDF2.
+     * Получает ключ AES-256 из мастер-пароля и соли
+     * с помощью PBKDF2WithHmacSHA256.
      *
-     * @param masterPassword мастер-пароль
-     * @param salt           соль
-     * @return ключ AES-256
-     * @throws GeneralSecurityException если алгоритм недоступен
+     * @param masterPassword мастер-пароль для получения ключа
+     * @param salt           случайная соль
+     * @return ключ AES длиной 256 бит
+     * @throws GeneralSecurityException если алгоритм получения ключа
+     *                                  недоступен или ключ не удалось сформировать
      */
     private static SecretKey deriveKey(String masterPassword, byte[] salt) throws GeneralSecurityException {
         PBEKeySpec spec = new PBEKeySpec(masterPassword.toCharArray(), salt, ITERATION, KEY_LENGTH_BITS);
-        SecretKeyFactory factory = SecretKeyFactory.getInstance(KEY_ALGORITHM);
-        byte[] keyBytes = factory.generateSecret(spec).getEncoded();
-        spec.clearPassword();
-        return new SecretKeySpec(keyBytes, "AES");
+        byte[] keyBytes = null;
+        try {
+            SecretKeyFactory factory = SecretKeyFactory.getInstance(KEY_ALGORITHM);
+            keyBytes = factory.generateSecret(spec).getEncoded();
+            return new SecretKeySpec(keyBytes, "AES");
+        } finally {
+            spec.clearPassword();
+            if (keyBytes != null) {
+                Arrays.fill(keyBytes, (byte) 0);
+            }
+        }
     }
 
     /**
@@ -89,14 +123,24 @@ public class CryptoService {
     }
 
     /**
-     * Расшифровывает строку, полученную методом {@link #encrypt(String, String)}.
+     * Расшифровывает данные, полученные методом
+     * {@link #encrypt(String, String)}, и проверяет их целостность.
+     * <p>
+     * Входная строка должна содержать данные в кодировке Base64:
+     * соль, вектор инициализации и шифртекст с тегом аутентификации GCM.
+     * Расшифрованные байты преобразуются в строку в кодировке UTF-8.
      *
      * @param encrypted      зашифрованные данные в кодировке Base64
-     * @param masterPassword мастер-пароль
-     * @return исходный текст
-     * @throws javax.crypto.AEADBadTagException если мастер-пароль неверный
-     *                                          или данные были изменены
-     * @throws GeneralSecurityException         если данные повреждены
+     * @param masterPassword мастер-пароль, использованный при шифровании
+     * @return расшифрованный исходный текст
+     * @throws javax.crypto.AEADBadTagException если проверка тега аутентификации
+     *                                          завершилась неудачно, например
+     *                                          из-за неверного мастер-пароля
+     *                                          или изменения данных
+     * @throws GeneralSecurityException         если формат данных некорректен,
+     *                                          данные слишком короткие, необходимый
+     *                                          алгоритм недоступен или произошла
+     *                                          другая ошибка расшифрования
      */
     public static String decrypt(String encrypted, String masterPassword) throws GeneralSecurityException {
         byte[] all;

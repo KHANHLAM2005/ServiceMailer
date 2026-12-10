@@ -27,14 +27,41 @@ import java.util.function.Consumer;
  * @author Ле Хань Лам
  */
 public class MailingService {
+    /**
+     * Объект для отправки сообщений через SMTP-сервер.
+     */
     private final MailSender mailSender;
+    /**
+     * Шаблон для формирования персонализированного текста письма.
+     */
     private final MessageTemplate messageTemplate;
+    /**
+     * Тема писем, отправляемых данным сервисом.
+     */
     private final String subject;
+    /**
+     * Продолжительность паузы между отправками в миллисекундах.
+     */
     private static final long DELAY_BETWEEN_MAIL_MS = 2000;
+    /**
+     * Журнал событий рассылки и ошибок отправки.
+     */
     private static final Logger LOGGER = LogManager.getLogger(MailingService.class);
+    /**
+     * Адрес SMTP-сервера Yandex, используемый при создании сервиса.
+     */
     private static final String SMTP_HOST = "smtp.yandex.com";
+    /**
+     * Порт SMTP-сервера для соединения с использованием SSL/TLS.
+     */
     private static final int SMTP_PORT = 465;
+    /**
+     * Тема письма по умолчанию.
+     */
     private static final String SUBJECT = "Плановые технические работы";
+    /**
+     * Сообщение для результатов, сформированных после ошибки SMTP-аутентификации.
+     */
     private static final String AUTH_ERROR = "неверный логин или пароль приложения";
 
     /**
@@ -51,12 +78,19 @@ public class MailingService {
     }
 
     /**
-     * Создаёт сервис рассылки через SMTP-сервер Yandex.
+     * Создаёт сервис рассылки через SMTP-сервер Yandex
+     * с темой письма по умолчанию.
+     * <p>
+     * Настройки отправителя формируются из переданных учётных данных,
+     * а основной текст письма загружается из указанного файла.
      *
-     * @param credentials учётные данные почтового ящика
-     * @param messageFile файл с текстом письма
-     * @return сервис рассылки
+     * @param credentials учётные данные отправителя:
+     *                    логин и пароль приложения
+     * @param messageFile путь к файлу с основным текстом письма
+     * @return настроенный сервис рассылки
      * @throws IOException если файл с текстом письма не удалось прочитать
+     * @throws IllegalArgumentException если текст письма пуст
+     *                                  после обработки методом {@code trim()}
      */
     public static MailingService create(Credentials credentials, Path messageFile) throws IOException {
         MailConfig mailConfig = new MailConfig(SMTP_HOST, SMTP_PORT, credentials.username(), credentials.password());
@@ -65,10 +99,16 @@ public class MailingService {
     }
 
     /**
-     * Отправляет письмо каждому получателю из списка.
+     * Последовательно отправляет персонализированные письма получателям.
+     * <p>
+     * Обычная ошибка отправки сохраняется в результате,
+     * после чего обработка продолжается. При ошибке SMTP-аутентификации
+     * дальнейшие отправки прекращаются, а текущий и оставшиеся получатели
+     * получают результаты с сообщением об ошибке аутентификации.
      *
-     * @param recipients список получателей
-     * @return результаты отправки для каждого получателя
+     * @param recipients список получателей в порядке обработки
+     * @return результаты обработки получателей в исходном порядке;
+     *         для пустого списка возвращается пустой список результатов
      */
     public List<SendResult> sendAll(List<Recipient> recipients) {
         return sendAll(recipients, result -> {
@@ -76,11 +116,22 @@ public class MailingService {
     }
 
     /**
-     * Отправляет письмо каждому получателю и сообщает о результате сразу после каждой отправки.
+     * Последовательно отправляет персонализированные письма
+     * и передаёт каждый результат указанному обработчику.
+     * <p>
+     * Между отправками выполняется пауза. Обычная ошибка отправки
+     * не останавливает обработку остальных получателей.
+     * При ошибке SMTP-аутентификации дальнейшие отправки прекращаются.
+     * <p>
+     * Обработчик вызывается синхронно в потоке, выполняющем рассылку.
+     * Он получает как результаты выполненных попыток отправки,
+     * так и результаты для получателей, пропущенных после ошибки
+     * SMTP-аутентификации.
      *
-     * @param recipients список получателей
-     * @param listener   получатель результата каждой отправки
-     * @return результаты отправки для каждого получателя
+     * @param recipients список получателей в порядке обработки
+     * @param listener обработчик результата для каждого получателя
+     * @return результаты обработки получателей в исходном порядке;
+     *         для пустого списка возвращается пустой список результатов
      */
     public List<SendResult> sendAll(List<Recipient> recipients, Consumer<SendResult> listener) {
         LOGGER.info("Начало рассылки: {} получателей", recipients.size());
@@ -92,6 +143,9 @@ public class MailingService {
                 listener.accept(result);
                 if (i < recipients.size() - 1) {
                     pause();
+                    if (Thread.currentThread().isInterrupted()) {
+                        break;
+                    }
                 }
             }
         } catch (AuthenticationFailedException e) {
@@ -102,11 +156,17 @@ public class MailingService {
     }
 
     /**
-     * Отмечает неотправленными всех получателей, которым письмо ещё не отправлялось.
+     * Дополняет список результатов после ошибки SMTP-аутентификации.
+     * <p>
+     * Для текущего получателя, при обработке которого возникла ошибка,
+     * и всех оставшихся получателей создаются результаты
+     * с признаком неуспешной отправки и сообщением об ошибке аутентификации.
+     * Каждый созданный результат передаётся обработчику.
+     * Дополнительные попытки отправки не выполняются.
      *
-     * @param recipients список всех получателей
-     * @param results    уже полученные результаты, дополняются этим методом
-     * @param listener   получатель результата каждой отправки
+     * @param recipients полный список получателей
+     * @param results ранее полученные результаты, дополняемые этим методом
+     * @param listener обработчик создаваемых результатов
      */
     private void failRemaining(List<Recipient> recipients, List<SendResult> results, Consumer<SendResult> listener) {
         recipients.subList(results.size(), recipients.size()).stream()
@@ -141,7 +201,11 @@ public class MailingService {
     }
 
     /**
-     * Делает паузу между письмами.
+     * Приостанавливает текущий поток на заданное время между отправками.
+     * <p>
+     * Если ожидание прервано, записывает предупреждение в журнал
+     * и восстанавливает флаг прерывания текущего потока.
+     * Исключение прерывания вызывающему коду не передаётся.
      */
     private void pause() {
         try {
