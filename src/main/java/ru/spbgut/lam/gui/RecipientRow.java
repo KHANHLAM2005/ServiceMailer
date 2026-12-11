@@ -65,7 +65,10 @@ public class RecipientRow {
         return recipient.name();
     }
 
-
+    /*
+     * Метод доступа к свойству status по соглашению JavaFX.
+     * Документация JavaDoc для него формируется из комментария поля status.
+     */
     public StringProperty statusProperty() {
         return status;
     }
